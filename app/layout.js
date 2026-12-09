@@ -25,7 +25,7 @@ import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const baseUrl = SITE_URL;
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-0XCTGSLV39';
+const googleTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || 'GTM-MJFKPQWG';
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
@@ -109,7 +109,7 @@ export default function RootLayout({ children }) {
     >
       <body>
         <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          src={`https://www.googletagmanager.com/gtm.js?id=${googleTagId}`}
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -117,7 +117,6 @@ export default function RootLayout({ children }) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${gaMeasurementId}');
           `}
         </Script>
         <LocalBusinessSchema />
