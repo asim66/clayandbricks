@@ -7,6 +7,7 @@ import SectionLabel from '@/components/ui/SectionLabel';
 import ProjectGallery from '@/components/projects/ProjectGallery';
 
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { buildPageMetadata } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -78,33 +79,20 @@ export async function generateMetadata({ params }) {
   const description = `${project.brief} Located in ${project.location}. Turnkey execution by Clay and Bricks, Bhubaneswar.`;
   const canonical = `/projects/${project.slug}`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: `https://clayandbricks.com${canonical}`,
-      type: 'article',
-      images: [
-        {
-          url: project.cover,
-          width: 1200,
-          height: 800,
-          alt: `${project.title} — ${project.category} in ${project.location}`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [project.cover],
-    },
-  };
+    path: canonical,
+    ogType: 'article',
+    ogImages: [
+      {
+        url: project.cover,
+        width: 1200,
+        height: 800,
+        alt: `${project.title} — ${project.category} in ${project.location}`,
+      },
+    ],
+  });
 }
 
 export default async function ProjectDetailPage({ params }) {
@@ -368,8 +356,9 @@ export default async function ProjectDetailPage({ params }) {
           src={project.cover}
           alt={project.title}
           fill
-          priority
-          quality={95}
+          loading="eager"
+          fetchPriority="high"
+          quality={85}
           style={{ objectFit: 'cover' }}
           sizes="100vw"
         />

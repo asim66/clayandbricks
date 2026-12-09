@@ -1,17 +1,16 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ServicePageLayout from '@/components/services/ServicePageLayout';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Architects in Bhubaneswar | Villa & Residential Architecture',
   description:
-    'Award-winning architects in Bhubaneswar. Villa architecture, BDA approval drawings, contemporary facades, and climate-responsive design using laterite, sandstone, and local materials. Clay and Bricks — Architecture Studio, Odisha.',
-  alternates: { canonical: '/services/architectural-design-bhubaneswar' },
-  openGraph: {
-    title: 'Architects in Bhubaneswar | Clay and Bricks Architecture Studio',
-    description: 'Contemporary villa and residential architectural design in Bhubaneswar, Odisha. BDA approval, 3D visualization, and turnkey delivery.',
-    url: 'https://clayandbricks.com/services/architectural-design-bhubaneswar',
-  },
-};
+    'CoA-registered architects in Bhubaneswar. Villa architecture, BDA approval drawings, contemporary facades, and climate-responsive design using laterite, sandstone, and local materials in Odisha.',
+  path: '/services/architectural-design-bhubaneswar',
+  ogTitle: 'Architects in Bhubaneswar | Clay and Bricks Architecture Studio',
+  ogDescription:
+    'Contemporary villa and residential architectural design in Bhubaneswar, Odisha. BDA approval, 3D visualization, and turnkey delivery.',
+});
 
 const serviceSchema = {
   '@context': 'https://schema.org',

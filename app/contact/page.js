@@ -1,15 +1,14 @@
 import ContactForm from '@/components/contact/ContactForm';
 import LocationMap from '@/components/contact/LocationMap';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Contact & Studio Consultation',
+export const metadata = buildPageMetadata({
+  title: 'Contact & Studio Consultation — Bhubaneswar',
   description:
     'Initiate a bespoke luxury interior or turnkey civil construction consultation with Clay and Bricks in Bhubaneswar, Odisha. Schedule an architectural consultation.',
-  alternates: {
-    canonical: '/contact',
-  },
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

@@ -167,8 +167,9 @@ export default function Hero() {
               src={currentView.image}
               alt={currentView.alt}
               fill
-              priority
-              quality={95}
+              loading="eager"
+              fetchPriority="high"
+              quality={85}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -212,7 +213,7 @@ export default function Hero() {
           <motion.div
             custom={0}
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="flex items-center gap-2.5 sm:gap-3.5 mb-4 sm:mb-6 flex-wrap"
           >
@@ -235,7 +236,7 @@ export default function Hero() {
           <motion.h1
             custom={1}
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             animate="visible"
             style={{
               fontFamily: 'var(--font-serif)',
@@ -257,7 +258,7 @@ export default function Hero() {
           <motion.p
             custom={2}
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             animate="visible"
             style={{
               fontFamily: 'var(--font-sans)',
@@ -276,7 +277,7 @@ export default function Hero() {
           <motion.div
             custom={3}
             variants={fadeUp}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="flex flex-wrap items-center justify-between gap-5 sm:gap-6 w-full"
           >
@@ -336,7 +337,7 @@ export default function Hero() {
         <motion.div
           custom={4}
           variants={fadeUp}
-          initial="hidden"
+          initial={false}
           animate="visible"
           className="pt-5 border-t border-white/12 grid grid-cols-2 md:grid-cols-4 lg:flex lg:items-center lg:justify-between gap-y-4 gap-x-2.5 sm:gap-x-6 md:gap-x-4 lg:gap-0"
         >

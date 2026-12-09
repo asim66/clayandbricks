@@ -25,7 +25,7 @@ export default function ContactForm() {
     <div style={{ background: 'var(--charcoal)', padding: '0 0 clamp(40px, 6vh, 80px)' }}>
       <div style={{ marginBottom: 'clamp(32px, 4vh, 48px)' }}>
         <SectionLabel number="01" label="Inquiry Form" color="var(--terracotta)" />
-        <h2
+        <h1
           style={{
             fontFamily: 'var(--font-serif)',
             fontSize: 'clamp(2rem, 4vw, 3.8rem)',
@@ -37,7 +37,7 @@ export default function ContactForm() {
           }}
         >
           Begin the <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Dialogue.</em>
-        </h2>
+        </h1>
       </div>
 
       {submitted ? (

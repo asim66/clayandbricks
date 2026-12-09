@@ -45,7 +45,7 @@ export default function ServicePageLayout({
       >
         <motion.div
           variants={fadeUp}
-          initial="hidden"
+          initial={false}
           animate="visible"
           style={{ maxWidth: '900px' }}
         >

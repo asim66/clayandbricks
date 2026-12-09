@@ -1,17 +1,16 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ServicePageLayout from '@/components/services/ServicePageLayout';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Civil Construction & Turnkey Building in Bhubaneswar',
   description:
-    'Expert civil construction contractors in Bhubaneswar. RCC framing, foundation engineering, BDA-compliant structural drawings, and 10-year structural warranty. Clay and Bricks — Odisha\'s premier turnkey construction studio.',
-  alternates: { canonical: '/services/civil-construction-bhubaneswar' },
-  openGraph: {
-    title: 'Civil Construction Contractors in Bhubaneswar | Clay and Bricks',
-    description: 'Turnkey civil construction and house building services in Bhubaneswar, Odisha. 10-year structural warranty.',
-    url: 'https://clayandbricks.com/services/civil-construction-bhubaneswar',
-  },
-};
+    'Licensed civil construction contractors in Bhubaneswar. RCC framing, foundation engineering, BDA-compliant structural drawings, and 10-year structural warranty.',
+  path: '/services/civil-construction-bhubaneswar',
+  ogTitle: 'Civil Construction Contractors in Bhubaneswar | Clay and Bricks',
+  ogDescription:
+    'Turnkey civil construction and house building services in Bhubaneswar, Odisha. 10-year structural warranty.',
+});
 
 const serviceSchema = {
   '@context': 'https://schema.org',

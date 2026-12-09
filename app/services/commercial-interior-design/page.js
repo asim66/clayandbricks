@@ -1,17 +1,16 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ServicePageLayout from '@/components/services/ServicePageLayout';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Commercial Interior Design in Bhubaneswar | Office & Retail Fitouts',
+export const metadata = buildPageMetadata({
+  title: 'Commercial Interior Design in Bhubaneswar | Office & Retail',
   description:
-    'Expert commercial interior design in Bhubaneswar — corporate offices, executive boardrooms, retail spaces, and hospitality interiors. Clay and Bricks delivers brand-aligned, high-performance commercial spaces in Odisha.',
-  alternates: { canonical: '/services/commercial-interior-design' },
-  openGraph: {
-    title: 'Commercial Interior Designers in Bhubaneswar | Clay and Bricks',
-    description: 'Commercial and office interior design in Bhubaneswar. Brand-integrated, acoustically designed, and turnkey delivered.',
-    url: 'https://clayandbricks.com/services/commercial-interior-design',
-  },
-};
+    'Expert commercial interior design in Bhubaneswar — corporate offices, executive boardrooms, retail spaces, and hospitality interiors. Clay and Bricks delivers brand-aligned commercial spaces in Odisha.',
+  path: '/services/commercial-interior-design',
+  ogTitle: 'Commercial Interior Designers in Bhubaneswar | Clay and Bricks',
+  ogDescription:
+    'Commercial and office interior design in Bhubaneswar. Brand-integrated, acoustically designed, and turnkey delivered.',
+});
 
 const serviceSchema = {
   '@context': 'https://schema.org',

@@ -3,43 +3,49 @@ import { NEIGHBORHOODS } from '@/lib/neighborhoods';
 
 export default async function sitemap() {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://clayandbricks.com';
-  const CURRENT_DATE = '2026-09-20T20:00:00.000Z';
+  const lastModified = new Date();
 
-  // Core static landing pages with fresh update timestamps
+  // Core static landing pages
   const staticRoutes = [
     {
       url: `${baseUrl}`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/neighborhoods`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/projects`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/expertise`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/studio`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: CURRENT_DATE,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -55,7 +61,7 @@ export default async function sitemap() {
     { slug: 'commercial-interior-design', priority: 0.9 },
   ].map(({ slug, priority }) => ({
     url: `${baseUrl}/services/${slug}`,
-    lastModified: CURRENT_DATE,
+    lastModified,
     changeFrequency: 'weekly',
     priority,
   }));
@@ -63,7 +69,7 @@ export default async function sitemap() {
   // Neighborhood landing pages — local long-tail keywords
   const neighborhoodRoutes = NEIGHBORHOODS.map((n) => ({
     url: `${baseUrl}/neighborhoods/${n.slug}`,
-    lastModified: CURRENT_DATE,
+    lastModified,
     changeFrequency: 'weekly',
     priority: 0.88,
   }));
@@ -71,7 +77,7 @@ export default async function sitemap() {
   // Dynamic portfolio project detail pages
   const projectRoutes = PROJECTS.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: CURRENT_DATE,
+    lastModified,
     changeFrequency: 'weekly',
     priority: 0.82,
   }));

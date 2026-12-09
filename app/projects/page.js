@@ -1,14 +1,13 @@
 import ProjectGrid from '@/components/projects/ProjectGrid';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Curated Architecture & Luxury Interior Portfolio',
   description:
     'Explore selected luxury villas, duplex residences, turnkey apartments, and commercial architecture projects across Bhubaneswar and Odisha by Clay and Bricks.',
-  alternates: {
-    canonical: '/projects',
-  },
-};
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   return (

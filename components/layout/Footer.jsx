@@ -115,6 +115,7 @@ const NAV_COLS = [
       { label: 'Nayapalli',            href: '/neighborhoods/nayapalli' },
       { label: 'Chandrasekharpur',     href: '/neighborhoods/chandrasekharpur' },
       { label: 'Khandagiri',           href: '/neighborhoods/khandagiri' },
+      { label: 'All Bhubaneswar Areas', href: '/neighborhoods' },
     ],
   },
   {

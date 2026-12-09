@@ -6,6 +6,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ConsultationCTA from '@/components/home/ConsultationCTA';
 import { getNeighborhoodBySlug, NEIGHBORHOODS } from '@/lib/neighborhoods';
 import { PROJECTS } from '@/lib/projects';
+import { buildPageMetadata } from '@/lib/seo';
 
 // Generate static params for all neighborhoods
 export async function generateStaticParams() {
@@ -17,16 +18,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const n = getNeighborhoodBySlug(slug);
   if (!n) return {};
-  return {
-    title: `Best Interior Designer in ${n.name}, Bhubaneswar | Clay and Bricks`,
-    description: `Clay and Bricks is the best interior designing company serving ${n.name}, Bhubaneswar. Turnkey luxury villas, flats, modular kitchens & 10-year warranty. Get 2026 interior cost estimates.`,
-    alternates: { canonical: `/neighborhoods/${n.slug}` },
-    openGraph: {
-      title: `Best Interior Designer in ${n.name}, Bhubaneswar | Clay and Bricks`,
-      description: `Premium turnkey interior design and construction in ${n.name}, Bhubaneswar. Book a free studio consultation with Clay and Bricks.`,
-      url: `https://clayandbricks.com/neighborhoods/${n.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `Best Interior Designer in ${n.name}, Bhubaneswar`,
+    description: `Clay and Bricks provides turnkey luxury villa, flat & modular kitchen interior design in ${n.name}, Bhubaneswar with factory CNC millwork and a 10-year structural warranty.`,
+    path: `/neighborhoods/${n.slug}`,
+    ogTitle: `Best Interior Designer in ${n.name}, Bhubaneswar | Clay and Bricks`,
+    ogDescription: `Premium turnkey interior design and construction in ${n.name}, Bhubaneswar. Book a free studio consultation with Clay and Bricks.`,
+  });
 }
 
 export default async function NeighborhoodPage({ params }) {

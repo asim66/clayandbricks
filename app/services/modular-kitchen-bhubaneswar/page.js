@@ -1,17 +1,16 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ServicePageLayout from '@/components/services/ServicePageLayout';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Modular Kitchen Design in Bhubaneswar | Factory Precision',
   description:
-    'Bespoke factory-engineered modular kitchen design in Bhubaneswar. BWP marine-grade plywood, Blum hardware, Calacatta marble, and fluted glass vitrines. 5-year warranty. Clay and Bricks — Odisha\'s premier kitchen design studio.',
-  alternates: { canonical: '/services/modular-kitchen-bhubaneswar' },
-  openGraph: {
-    title: 'Modular Kitchen Design in Bhubaneswar | Clay and Bricks',
-    description: 'Premium modular kitchen design and installation in Bhubaneswar. Factory-built with BWP plywood and Blum hardware.',
-    url: 'https://clayandbricks.com/services/modular-kitchen-bhubaneswar',
-  },
-};
+    'Bespoke factory-engineered modular kitchen design in Bhubaneswar. BWP marine-grade plywood, Blum hardware, Calacatta marble, and fluted glass vitrines with 5-year warranty.',
+  path: '/services/modular-kitchen-bhubaneswar',
+  ogTitle: 'Modular Kitchen Design in Bhubaneswar | Clay and Bricks',
+  ogDescription:
+    'Premium modular kitchen design and installation in Bhubaneswar. Factory-built with BWP plywood and Blum hardware.',
+});
 
 const serviceSchema = {
   '@context': 'https://schema.org',

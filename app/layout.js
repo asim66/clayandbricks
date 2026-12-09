@@ -21,8 +21,9 @@ const dmSans = DM_Sans({
 });
 
 import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
+import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://clayandbricks.com';
+const baseUrl = SITE_URL;
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
@@ -36,30 +37,21 @@ export const metadata = {
     },
   },
   title: {
-    template: '%s | Clay and Bricks — Interior Designers in Bhubaneswar',
-    default:  'Clay and Bricks | Best Interior Designing Company in Bhubaneswar',
+    template: '%s | Clay and Bricks',
+    default: 'Clay and Bricks | Luxury Interior Designers & Architects — Bhubaneswar',
   },
   description:
-    'Award-winning interior designing company in Bhubaneswar, Odisha. We deliver 100% turnkey luxury home interiors, modular kitchens, 2/3 BHK flats, duplexes & villa architecture with factory millwork & 10-year warranty.',
+    'Luxury interior designers, architects, and turnkey construction studio in Bhubaneswar, Odisha. Bespoke home interiors, modular kitchens, villas & duplexes with factory CNC millwork and a 10-year structural warranty.',
   keywords: [
-    'best interior designing company in bhubaneswar',
-    'interior designing company in bhubaneswar',
-    'best interior designer in bhubaneswar',
-    'top interior designers in bhubaneswar',
     'interior designers in bhubaneswar',
     'luxury interior design bhubaneswar',
+    'architects in bhubaneswar',
+    'turnkey interior studio bhubaneswar',
     'home interior designers in bhubaneswar',
     'modular kitchen in bhubaneswar',
-    'turnkey interior contractor bhubaneswar',
-    '2 bhk interior design cost bhubaneswar',
-    '3 bhk interior design cost in bhubaneswar',
     'duplex interior design bhubaneswar',
-    'interior designers in Patia',
-    'interior designers in Saheed Nagar',
-    'interior designers in Jayadev Vihar',
+    'villa construction bhubaneswar',
     'Clay and Bricks',
-    'turnkey architecture Bhubaneswar',
-    'residential construction Bhubaneswar',
   ],
   robots: {
     index: true,
@@ -73,25 +65,18 @@ export const metadata = {
     },
   },
   openGraph: {
-    title:       'Clay and Bricks | Best Interior Designing Company in Bhubaneswar',
-    description: 'Odisha’s premier interior designing company & turnkey studio. Bespoke home interiors, German CNC modular kitchens, and turnkey residences in Bhubaneswar.',
+    title:       'Clay and Bricks | Luxury Interior Designers & Architects — Bhubaneswar',
+    description: 'Odisha’s luxury interior design, architecture, and turnkey studio in Bhubaneswar. Bespoke home interiors, German CNC modular kitchens, and turnkey residences.',
     url:         baseUrl,
     siteName:    'Clay and Bricks',
     locale:      'en_IN',
     type:        'website',
-    images: [
-      {
-        url:    '/hero-bg.jpg',
-        width:  1200,
-        height: 630,
-        alt:    'Clay and Bricks Best Interior Designing Company in Bhubaneswar',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card:        'summary_large_image',
-    title:       'Clay and Bricks | Best Interior Designing Company in Bhubaneswar',
-    description: 'Odisha’s premier interior designing company & turnkey studio in Bhubaneswar. Bespoke luxury living.',
+    title:       'Clay and Bricks | Luxury Interior Designers & Architects — Bhubaneswar',
+    description: 'Odisha’s luxury interior design, architecture & turnkey studio in Bhubaneswar.',
     images:      ['/hero-bg.jpg'],
   },
   icons: {
@@ -120,10 +105,6 @@ export default function RootLayout({ children }) {
       className={`${cormorant.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
-        <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="LLMs-Full.txt" />
-      </head>
       <body>
         <LocalBusinessSchema />
         <MagneticCursor />

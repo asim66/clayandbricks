@@ -1,17 +1,16 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ServicePageLayout from '@/components/services/ServicePageLayout';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Duplex Interior Design in Bhubaneswar | Turnkey Luxury Residences',
+export const metadata = buildPageMetadata({
+  title: 'Duplex Interior Design in Bhubaneswar | Luxury Residences',
   description:
-    'Expert duplex and split-level interior design in Bhubaneswar. Double-height living rooms, grand staircases, and multi-floor turnkey interiors. Clay and Bricks — Odisha\'s premier duplex interior design studio.',
-  alternates: { canonical: '/services/duplex-interior-design' },
-  openGraph: {
-    title: 'Duplex Interior Design Bhubaneswar | Clay and Bricks',
-    description: 'Bespoke duplex and split-level interior design in Bhubaneswar. Double-height living spaces, grand staircases, full turnkey execution.',
-    url: 'https://clayandbricks.com/services/duplex-interior-design',
-  },
-};
+    'Expert duplex and split-level interior design in Bhubaneswar. Double-height living rooms, grand staircases, and multi-floor turnkey interiors in Odisha.',
+  path: '/services/duplex-interior-design',
+  ogTitle: 'Duplex Interior Design Bhubaneswar | Clay and Bricks',
+  ogDescription:
+    'Bespoke duplex and split-level interior design in Bhubaneswar. Double-height living spaces, grand staircases, full turnkey execution.',
+});
 
 const serviceSchema = {
   '@context': 'https://schema.org',

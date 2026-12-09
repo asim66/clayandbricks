@@ -534,7 +534,10 @@ export default function InteriorCompanyShowcase() {
             src="/hero-luxury-interior.jpg"
             alt="World Class Luxury Interior Designing Company in Bhubaneswar — Clay and Bricks"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
+            quality={85}
+            sizes="100vw"
             style={{
               objectFit: 'cover',
               objectPosition: 'center 40%',
@@ -575,7 +578,7 @@ export default function InteriorCompanyShowcase() {
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           >
@@ -2219,8 +2222,9 @@ export default function InteriorCompanyShowcase() {
                   src={activeLightboxImage.image}
                   alt={activeLightboxImage.alt}
                   fill
+                  loading="eager"
+                  sizes="(max-width: 768px) 100vw, 60vw"
                   style={{ objectFit: 'contain' }}
-                  priority
                 />
               </div>
 

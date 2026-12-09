@@ -9,25 +9,22 @@ import LocalFAQ from '@/components/home/LocalFAQ';
 import LocalAreasServed from '@/components/home/LocalAreasServed';
 import ConsultationCTA from '@/components/home/ConsultationCTA';
 
-export const metadata = {
-  title: {
-    absolute: 'Clay and Bricks | Luxury Interior Designers & Turnkey Studio — Bhubaneswar',
-  },
+import { buildPageMetadata } from '@/lib/seo';
+
+export const metadata = buildPageMetadata({
+  absoluteTitle: 'Clay and Bricks | Luxury Interior Designers & Architects — Bhubaneswar',
   description:
-    'Odisha’s premier luxury interior designers and turnkey studio in Bhubaneswar. Bespoke residential interiors, modular kitchens, 2/3 BHK flats, duplexes & villa architecture with in-house German CNC millwork and 10-year warranty.',
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title: 'Clay and Bricks | Luxury Interior Designers & Turnkey Studio — Bhubaneswar',
-    description:
-      'Odisha’s premier luxury interior designers and turnkey studio in Bhubaneswar. Bespoke residential interiors, modular kitchens, 2/3 BHK flats, duplexes & villa architecture with in-house German CNC millwork and 10-year warranty.',
-    url: 'https://clayandbricks.com',
-    siteName: 'Clay and Bricks',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    'Luxury interior designers, architects, and turnkey construction studio in Bhubaneswar, Odisha. Bespoke home interiors, modular kitchens, 2/3 BHK flats, duplexes & villa architecture with in-house German CNC millwork and a 10-year structural warranty.',
+  path: '/',
+  ogImages: [
+    {
+      url: '/hero-luxury-interior.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Clay and Bricks — Luxury Interior Designers & Architects in Bhubaneswar',
+    },
+  ],
+});
 
 export default function HomePage() {
   return (

@@ -1,10 +1,12 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import InteriorCompanyShowcase from '@/components/services/InteriorCompanyShowcase';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Best Interior Designing Company in Bhubaneswar | Clay and Bricks',
+export const metadata = buildPageMetadata({
+  title: 'Best Interior Designing Company in Bhubaneswar',
   description:
-    'Award-winning interior designing company in Bhubaneswar, Odisha. We deliver 100% turnkey residential villas, apartments & duplex interiors with precision factory millwork, 3D digital twins & 10-year warranty. 2026 cost estimates.',
+    'Turnkey interior designing company in Bhubaneswar, Odisha. Residential villas, 2/3 BHK apartments & duplex interiors with factory CNC millwork, 3D digital twins, transparent 2026 cost estimates & 10-year warranty.',
+  path: '/services/interior-design-bhubaneswar',
   keywords: [
     'best interior designing company in bhubaneswar',
     'interior designing company in bhubaneswar',
@@ -24,100 +26,30 @@ export const metadata = {
     'interior designers in Jayadev Vihar',
     'Clay and Bricks',
   ],
-  alternates: {
-    canonical: 'https://clayandbricks.com/services/interior-design-bhubaneswar',
-  },
-  openGraph: {
-    title: 'Best Interior Designing Company in Bhubaneswar | Clay and Bricks',
-    description:
-      'Premier turnkey interior designing company in Bhubaneswar. 15+ years experience, factory-grade millwork, Italian marble execution, and 10-year structural warranty.',
-    url: 'https://clayandbricks.com/services/interior-design-bhubaneswar',
-    siteName: 'Clay and Bricks',
-    locale: 'en_IN',
-    type: 'website',
-    images: [
-      {
-        url: 'https://clayandbricks.com/hero-luxury-interior.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Best Interior Designing Company in Bhubaneswar — Clay and Bricks',
-      },
-      {
-        url: 'https://clayandbricks.com/projects/luxury-villa-shree-vihar/living-dining-layout.jpg',
-        width: 1200,
-        height: 800,
-        alt: 'Luxury villa interior design in Shree Vihar Bhubaneswar',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Best Interior Designing Company in Bhubaneswar | Clay and Bricks',
-    description:
-      'Odisha’s foremost turnkey interior design company. Bespoke residential estates, duplexes, and luxury apartments in Bhubaneswar.',
-    images: ['https://clayandbricks.com/hero-luxury-interior.jpg'],
-  },
-};
+  ogTitle: 'Best Interior Designing Company in Bhubaneswar | Clay and Bricks',
+  ogDescription:
+    'Premier turnkey interior designing company in Bhubaneswar. 15+ years experience, factory-grade millwork, Italian marble execution, and 10-year structural warranty.',
+  ogImages: [
+    {
+      url: '/hero-luxury-interior.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Best Interior Designing Company in Bhubaneswar — Clay and Bricks',
+    },
+    {
+      url: '/projects/luxury-villa-shree-vihar/living-dining-layout.jpg',
+      width: 1200,
+      height: 800,
+      alt: 'Luxury villa interior design in Shree Vihar Bhubaneswar',
+    },
+  ],
+  twitterDescription:
+    'Odisha’s turnkey interior design company. Bespoke residential estates, duplexes, and luxury apartments in Bhubaneswar.',
+});
 
 const pageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': ['InteriorDesigner', 'ProfessionalService'],
-      '@id': 'https://clayandbricks.com/services/interior-design-bhubaneswar/#interior-designer',
-      name: 'Clay and Bricks - Best Interior Designing Company in Bhubaneswar',
-      alternateName: 'Clay and Bricks Luxury Interior Studio',
-      url: 'https://clayandbricks.com/services/interior-design-bhubaneswar',
-      telephone: '+91-88673-55661',
-      priceRange: '₹₹₹₹',
-      image: 'https://clayandbricks.com/hero-luxury-interior.jpg',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Plot No. 400/3226/6837, Lane 1, Mahadev Nagar, Jharpada',
-        addressLocality: 'Bhubaneswar',
-        addressRegion: 'Odisha',
-        postalCode: '751006',
-        addressCountry: 'IN',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: 20.2783,
-        longitude: 85.8643,
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '52',
-        bestRating: '5',
-        worstRating: '1',
-      },
-      review: [
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Er. Soumya Ranjan Mohapatra' },
-          datePublished: '2025-11-14',
-          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-          reviewBody:
-            'Clay and Bricks is undoubtedly the best interior designing company in Bhubaneswar. They handled our 8-bedroom villa in Shree Vihar with incredible craftsmanship—from architectural elevation to bespoke brass partitions, Italian Statuario marble, and modular kitchen.',
-        },
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Dr. Debasis Patnaik' },
-          datePublished: '2025-08-22',
-          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-          reviewBody:
-            'The fluted timber feature wall and ambient lighting in our Laxmi Imperial apartment transformed the entire space into a five-star suite. The 3D render was executed down to the millimeter in real life with zero budget escalation.',
-        },
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Bibhu Prasad Jena' },
-          datePublished: '2025-10-05',
-          reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-          reviewBody:
-            'Their understanding of sacred space geometry for our Mandir and modern master suite design in Patharagadia, Bhubaneswar exceeded our expectations. Truly the top interior design team in Odisha.',
-        },
-      ],
-    },
     {
       '@type': 'Service',
       '@id': 'https://clayandbricks.com/services/interior-design-bhubaneswar/#service',

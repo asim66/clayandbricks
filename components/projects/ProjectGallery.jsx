@@ -448,7 +448,7 @@ export default function ProjectGallery({ images = [], projectTitle = 'Project Ga
                   src={activeImg.url}
                   alt={activeImg.title}
                   fill
-                  priority
+                  loading="eager"
                   style={{ objectFit: 'contain' }}
                   sizes="100vw"
                 />

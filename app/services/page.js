@@ -1,13 +1,14 @@
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import ConsultationCTA from '@/components/home/ConsultationCTA';
 import ServicesGrid from '@/components/services/ServicesGrid';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Turnkey Interior Design & Living Services in Bhubaneswar | Clay and Bricks',
+export const metadata = buildPageMetadata({
+  title: 'Turnkey Interior Design & Architecture Services in Bhubaneswar',
   description:
-    "Explore Bhubaneswar's best interior designing services. Bespoke residential villas, modular kitchens, duplexes, architecture, and turnkey contracting with 10-year warranty.",
-  alternates: { canonical: '/services' },
-};
+    "Explore Bhubaneswar's turnkey interior designing, modular kitchen, duplex interior, architecture, and civil construction services backed by a 10-year structural warranty.",
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (
