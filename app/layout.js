@@ -1,4 +1,5 @@
 import './globals.css';
+import Script from 'next/script';
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
 import MagneticCursor from '@/components/MagneticCursor';
@@ -24,6 +25,7 @@ import LocalBusinessSchema from '@/components/seo/LocalBusinessSchema';
 import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const baseUrl = SITE_URL;
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-0XCTGSLV39';
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
@@ -106,6 +108,18 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${gaMeasurementId}');
+          `}
+        </Script>
         <LocalBusinessSchema />
         <MagneticCursor />
         <Header />
