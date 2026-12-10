@@ -140,6 +140,143 @@ h1, h2, h3, h4, h5, h6, p, span, a, label {
   overflow-wrap: break-word;
 }
 
+/* ─── Accessibility Focus & Anchor Offset ─────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+:target,
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ─── Native Accessible FAQ Accordion ─────────────────── */
+.faq-accordion details {
+  border-top: 1px solid rgba(242, 237, 232, 0.1);
+}
+
+.faq-accordion details:last-of-type {
+  border-bottom: 1px solid rgba(242, 237, 232, 0.1);
+}
+
+.faq-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  padding: clamp(18px, 2.5vh, 24px) 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-weight: 500;
+  color: var(--off-white);
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details[open] > summary {
+  color: var(--gold);
+}
+
+.faq-accordion summary .faq-chevron {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 237, 232, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(242, 237, 232, 0.72);
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-accordion details[open] > summary .faq-chevron {
+  transform: rotate(180deg);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+  .faq-accordion details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+/* ─── Responsive Comparison Table (Container Query) ──── */
+.comparison-table-wrapper {
+  overflow-x: auto;
+  container-type: inline-size;
+  background: #1d1c19;
+  border: 1px solid rgba(242, 237, 232, 0.1);
+  border-radius: 4px;
+}
+
+@container (width < 720px) {
+  .comparison-table-wrapper table,
+  .comparison-table-wrapper thead,
+  .comparison-table-wrapper tbody,
+  .comparison-table-wrapper tr,
+  .comparison-table-wrapper th,
+  .comparison-table-wrapper td {
+    display: block;
+    width: 100%;
+  }
+
+  .comparison-table-wrapper thead {
+    display: none;
+  }
+
+  .comparison-table-wrapper tbody tr {
+    border-bottom: 1px solid rgba(242, 237, 232, 0.12);
+    padding: 14px 16px;
+  }
+
+  .comparison-table-wrapper tbody th,
+  .comparison-table-wrapper tbody td {
+    padding: 8px 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .comparison-table-wrapper tbody td::before {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .comparison-table-wrapper tbody td:nth-of-type(1)::before {
+    content: "Clay & Bricks Studio";
+  }
+
+  .comparison-table-wrapper tbody td:nth-of-type(2)::before {
+    content: "Aggregators (Livspace / Homelane)";
+    color: rgba(242, 237, 232, 0.52);
+  }
+
+  .comparison-table-wrapper tbody td:nth-of-type(3)::before {
+    content: "Local Carpenters / Contractors";
+    color: rgba(242, 237, 232, 0.52);
+  }
+}
+
 /* ─── Masonry grid (Projects) ────────────────────────── */
 .masonry-grid {
   columns:    3;
@@ -149,62 +286,33 @@ h1, h2, h3, h4, h5, h6, p, span, a, label {
 @media (max-width: 540px) { .masonry-grid { columns: 1; } }
 .masonry-item { break-inside: avoid; margin-bottom: clamp(12px, 2vw, 24px); }
 
-/* ─── Floating label inputs ──────────────────────────── */
-.float-field {
-  position: relative;
-  border-bottom: 1px solid rgba(242,237,232,0.18);
-  padding-bottom: 14px;
-  margin-bottom: 36px;
+/* ─── Native Modal Dialog (Instagram Embed Viewer) ───── */
+dialog.ig-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(184, 151, 90, 0.35);
+  border-radius: 6px;
+  background: #1b1a17;
+  color: var(--off-white);
+  max-width: min(92vw, 520px);
+  width: 100%;
+  max-height: 90dvh;
+  overflow: hidden;
 }
-.float-field input,
-.float-field textarea {
-  background:    transparent;
-  border:        none;
-  outline:       none;
-  color:         var(--off-white);
-  font-family:   var(--font-sans);
-  font-weight:   300;
-  font-size:     clamp(0.9rem, 1.5vw, 1.05rem);
-  letter-spacing: 0.02em;
-  width:         100%;
-  padding:       20px 0 0;
-  resize:        none;
+
+dialog.ig-modal[open] {
+  display: flex;
+  flex-direction: column;
 }
-@media (hover: hover) and (pointer: fine) {
-  .float-field input,
-  .float-field textarea {
-    cursor: none;
-  }
+
+dialog.ig-modal:modal {
+  overscroll-behavior: contain;
 }
-.float-field label {
-  position:       absolute;
-  top:            20px;
-  left:           0;
-  font-family:    var(--font-sans);
-  font-size:      0.82rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color:          rgba(242,237,232,0.6);
-  pointer-events: none;
-  transition:     top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+
+dialog.ig-modal::backdrop {
+  background: rgba(12, 11, 10, 0.86);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
-.float-field input:focus ~ label,
-.float-field input:not(:placeholder-shown) ~ label,
-.float-field textarea:focus ~ label,
-.float-field textarea:not(:placeholder-shown) ~ label {
-  top:       0;
-  font-size: 0.72rem;
-  color:     var(--gold);
-}
-.float-field::after {
-  content:        '';
-  position:       absolute;
-  bottom:         -1px;
-  left:           0;
-  width:          0%;
-  height:         1px;
-  background:     var(--gold);
-  transition:     width 0.4s ease;
-}
-.float-field:focus-within::after { width: 100%; }
 

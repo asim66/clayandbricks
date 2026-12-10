@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Star, ChevronLeft, ChevronRight, Quote, Sparkles } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import SectionLabel from '@/components/ui/SectionLabel';
 
 const TESTIMONIALS = [
@@ -12,7 +12,6 @@ const TESTIMONIALS = [
     author: 'Er. S. Mohapatra',
     role: 'Homeowner · Luxury Villa, Shree Vihar',
     city: 'Bhubaneswar',
-    project: '8 BHK Estate Turnkey Design',
     rating: 5,
   },
   {
@@ -21,7 +20,6 @@ const TESTIMONIALS = [
     author: 'Dr. Debasis Patnaik',
     role: 'Homeowner · Laxmi Imperial Apartment',
     city: 'Bhubaneswar',
-    project: '3 BHK Complete Interior',
     rating: 5,
   },
   {
@@ -30,7 +28,6 @@ const TESTIMONIALS = [
     author: 'Bibhu Prasad Jena',
     role: 'Homeowner · Patharagadia',
     city: 'Bhubaneswar',
-    project: 'Villa Interior Architecture',
     rating: 5,
   },
 ];
@@ -50,171 +47,155 @@ export default function ClientStories() {
 
   return (
     <section
+      aria-label="Client testimonials from Bhubaneswar homeowners"
       style={{
         background: '#151412',
-        padding: 'clamp(70px, 10vh, 140px) clamp(16px, 5vw, 96px)',
-        position: 'relative',
+        padding: 'clamp(64px, 9vh, 100px) clamp(16px, 4.5vw, 72px)',
         borderTop: '1px solid rgba(242,237,232,0.06)',
       }}
     >
-      <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        {/* Section Header */}
-        <div style={{ textAlign: 'center', marginBottom: 'clamp(36px, 5vh, 64px)' }}>
-          <SectionLabel number="05" label="Client Trust" color="var(--gold)" />
+      <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
+        <div style={{ marginBottom: 'clamp(28px, 4vh, 44px)' }}>
+          <SectionLabel number="05" label="Bhubaneswar Client Stories" color="var(--gold)" />
           <h2
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(2.1rem, 4.5vw, 4.2rem)',
+              fontSize: 'clamp(2rem, 4.2vw, 3.6rem)',
               fontWeight: 300,
               color: 'var(--off-white)',
               lineHeight: 1.1,
-              marginTop: '16px',
+              marginTop: '14px',
               letterSpacing: '-0.02em',
             }}
           >
-            Words From Our <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Patrons.</em>
+            Trusted by Homeowners Across{' '}
+            <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Bhubaneswar.</em>
           </h2>
         </div>
 
-        {/* Testimonial Card */}
         <div
           style={{
             background: 'linear-gradient(135deg, rgba(35,34,31,0.95) 0%, rgba(24,23,21,0.98) 100%)',
-            border: '1px solid rgba(184,151,90,0.25)',
-            borderRadius: '12px',
-            padding: 'clamp(24px, 5vw, 64px)',
+            border: '1px solid rgba(184,151,90,0.22)',
+            borderRadius: '8px',
+            padding: 'clamp(24px, 4.5vw, 52px)',
             position: 'relative',
-            boxShadow: '0 24px 60px rgba(0,0,0,0.6)',
           }}
         >
-          {/* Quote Mark Watermark */}
           <div
+            aria-hidden="true"
             style={{
               position: 'absolute',
               top: 'clamp(16px, 3vh, 24px)',
-              right: 'clamp(16px, 3vw, 32px)',
+              right: 'clamp(16px, 3vw, 28px)',
               color: 'rgba(184,151,90,0.12)',
               pointerEvents: 'none',
             }}
           >
-            <Quote className="w-10 h-10 sm:w-16 sm:h-16" strokeWidth={1} />
+            <Quote className="w-10 h-10 sm:w-14 sm:h-14" strokeWidth={1} />
           </div>
 
-          <div style={{ display: 'flex', gap: '4px', marginBottom: '24px' }}>
+          <div style={{ display: 'flex', gap: '4px', marginBottom: '20px' }} aria-label="5 out of 5 stars">
             {Array.from({ length: active.rating }).map((_, i) => (
-              <Star key={i} size={16} fill="var(--gold)" color="var(--gold)" />
+              <Star key={i} size={15} fill="var(--gold)" color="var(--gold)" aria-hidden="true" />
             ))}
           </div>
 
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIdx}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35 }}
             >
-              <p
+              <blockquote
                 style={{
                   fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.4rem, 2.5vw, 2.2rem)',
+                  fontSize: 'clamp(1.3rem, 2.2vw, 1.95rem)',
                   fontWeight: 300,
-                  lineHeight: 1.4,
+                  lineHeight: 1.42,
                   color: 'var(--off-white)',
-                  marginBottom: '36px',
+                  marginBottom: '28px',
                   letterSpacing: '-0.01em',
-                  maxWidth: '960px',
+                  maxWidth: '920px',
                 }}
               >
-                "{active.quote}"
-              </p>
+                &ldquo;{active.quote}&rdquo;
+              </blockquote>
 
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  alignItems: 'flex-end',
+                  alignItems: 'center',
                   flexWrap: 'wrap',
-                  gap: '20px',
+                  gap: '16px',
                   borderTop: '1px solid rgba(242,237,232,0.1)',
-                  paddingTop: '24px',
+                  paddingTop: '20px',
                 }}
               >
                 <div>
-                  <h4
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '1.05rem',
-                      fontWeight: 500,
-                      color: 'var(--gold)',
-                      marginBottom: '4px',
-                    }}
-                  >
+                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', fontWeight: 500, color: 'var(--gold)', marginBottom: '2px' }}>
                     {active.author}
-                  </h4>
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '0.88rem',
-                      color: 'rgba(242,237,232,0.75)',
-                      fontWeight: 400,
-                    }}
-                  >
+                  </p>
+                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.86rem', color: 'rgba(242,237,232,0.74)' }}>
                     {active.role} · {active.city}
                   </p>
                 </div>
 
-                {/* Navigation Arrows */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span
                     style={{
                       fontFamily: 'var(--font-sans)',
-                      fontSize: '0.82rem',
+                      fontSize: '0.8rem',
                       fontWeight: 500,
                       letterSpacing: '0.12em',
                       color: 'rgba(242,237,232,0.65)',
-                      marginRight: '8px',
+                      marginRight: '6px',
                     }}
                   >
                     0{currentIdx + 1} / 0{TESTIMONIALS.length}
                   </span>
                   <button
+                    type="button"
                     onClick={handlePrev}
+                    aria-label="Previous client testimonial"
+                    data-cursor-expand
                     style={{
                       background: 'rgba(255,255,255,0.05)',
                       border: '1px solid rgba(184,151,90,0.3)',
                       color: 'var(--off-white)',
-                      width: '42px',
-                      height: '42px',
+                      width: '44px',
+                      height: '44px',
                       borderRadius: '50%',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       cursor: 'pointer',
-                      transition: 'all 0.2s',
                     }}
-                    data-cursor-expand
                   >
-                    <ChevronLeft size={18} />
+                    <ChevronLeft size={18} aria-hidden="true" />
                   </button>
                   <button
+                    type="button"
                     onClick={handleNext}
+                    aria-label="Next client testimonial"
+                    data-cursor-expand
                     style={{
                       background: 'rgba(255,255,255,0.05)',
                       border: '1px solid rgba(184,151,90,0.3)',
                       color: 'var(--off-white)',
-                      width: '42px',
-                      height: '42px',
+                      width: '44px',
+                      height: '44px',
                       borderRadius: '50%',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       cursor: 'pointer',
-                      transition: 'all 0.2s',
                     }}
-                    data-cursor-expand
                   >
-                    <ChevronRight size={18} />
+                    <ChevronRight size={18} aria-hidden="true" />
                   </button>
                 </div>
               </div>

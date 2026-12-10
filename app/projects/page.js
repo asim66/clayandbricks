@@ -1,24 +1,31 @@
+import InstagramSiteFeed from '@/components/projects/InstagramSiteFeed';
 import ProjectGrid from '@/components/projects/ProjectGrid';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { getInstagramFeed } from '@/lib/instagram';
 import { buildPageMetadata } from '@/lib/seo';
 
+export const revalidate = 1800;
+
 export const metadata = buildPageMetadata({
-  title: 'Curated Architecture & Luxury Interior Portfolio',
+  title: 'Active Bhubaneswar Projects & Work in Progress (@clayandbricks_)',
   description:
-    'Explore selected luxury villas, duplex residences, turnkey apartments, and commercial architecture projects across Bhubaneswar and Odisha by Clay and Bricks.',
+    'Explore live work-in-progress reels, site handovers, and completed interior design case studies across Bhubaneswar from Clay and Bricks (@clayandbricks_).',
   path: '/projects',
 });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const feed = await getInstagramFeed();
+
   return (
-    <div style={{ paddingTop: 'clamp(80px, 12vh, 120px)' }}>
+    <>
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: '/' },
-          { name: 'Portfolio of Works', url: '/projects' },
+          { name: 'Projects & Work in Progress', url: '/projects' },
         ]}
       />
+      <InstagramSiteFeed feed={feed} />
       <ProjectGrid />
-    </div>
+    </>
   );
 }

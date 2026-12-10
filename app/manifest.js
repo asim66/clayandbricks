@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: 'Clay and Bricks — Luxury Architecture, Turnkey Interiors & Civil Construction',
+    name: 'Clay and Bricks — Interior Designers & Architects in Bhubaneswar',
     short_name: 'Clay & Bricks',
     description:
-      'Odisha’s premier turnkey architectural design, luxury interior design, and civil construction studio in Bhubaneswar.',
+      'Turnkey interior design, German CNC modular kitchens, and supporting architecture studio in Bhubaneswar.',
     start_url: '/',
     display: 'standalone',
     background_color: '#141311',

@@ -3,48 +3,30 @@ import InteriorCompanyShowcase from '@/components/services/InteriorCompanyShowca
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Best Interior Designing Company in Bhubaneswar',
+  title: 'Home, Flat & Duplex Interior Design Cost & Packages in Bhubaneswar',
   description:
-    'Turnkey interior designing company in Bhubaneswar, Odisha. Residential villas, 2/3 BHK apartments & duplex interiors with factory CNC millwork, 3D digital twins, transparent 2026 cost estimates & 10-year warranty.',
+    '2026 turnkey home, 2/3 BHK flat, villa, and duplex interior design packages in Bhubaneswar. Compare CNC factory millwork vs carpenters, inspect rooms, and book a free quote.',
   path: '/services/interior-design-bhubaneswar',
   keywords: [
-    'best interior designing company in bhubaneswar',
-    'interior designing company in bhubaneswar',
-    'interior design company in bhubaneswar',
-    'best interior designer in bhubaneswar',
-    'top interior designers in bhubaneswar',
-    'luxury interior design bhubaneswar',
-    'turnkey interior contractor bhubaneswar',
-    'home interior designers in bhubaneswar',
-    'interior design cost in bhubaneswar per sq ft',
+    'home interior design in bhubaneswar',
     '2 bhk interior design cost in bhubaneswar',
     '3 bhk flat interior cost bhubaneswar',
-    'modular kitchen bhubaneswar',
     'duplex interior design bhubaneswar',
-    'interior designers in Patia',
-    'interior designers in Saheed Nagar',
-    'interior designers in Jayadev Vihar',
+    'turnkey interior packages bhubaneswar',
+    'villa interior designer bhubaneswar',
     'Clay and Bricks',
   ],
-  ogTitle: 'Best Interior Designing Company in Bhubaneswar | Clay and Bricks',
+  ogTitle: 'Home, Flat & Duplex Interior Design Packages — Bhubaneswar | Clay and Bricks',
   ogDescription:
-    'Premier turnkey interior designing company in Bhubaneswar. 15+ years experience, factory-grade millwork, Italian marble execution, and 10-year structural warranty.',
+    'Transparent 2026 turnkey interior design rates and packages for 2/3 BHK flats, duplexes, and villas in Bhubaneswar.',
   ogImages: [
     {
       url: '/hero-luxury-interior.jpg',
       width: 1200,
       height: 630,
-      alt: 'Best Interior Designing Company in Bhubaneswar — Clay and Bricks',
-    },
-    {
-      url: '/projects/luxury-villa-shree-vihar/living-dining-layout.jpg',
-      width: 1200,
-      height: 800,
-      alt: 'Luxury villa interior design in Shree Vihar Bhubaneswar',
+      alt: 'Turnkey Home & Duplex Interior Design in Bhubaneswar — Clay and Bricks',
     },
   ],
-  twitterDescription:
-    'Odisha’s turnkey interior design company. Bespoke residential estates, duplexes, and luxury apartments in Bhubaneswar.',
 });
 
 const pageSchema = {
@@ -53,21 +35,12 @@ const pageSchema = {
     {
       '@type': 'Service',
       '@id': 'https://clayandbricks.com/services/interior-design-bhubaneswar/#service',
-      name: 'Turnkey Interior Design & Execution in Bhubaneswar',
-      serviceType: 'Turnkey Interior Architecture',
+      name: 'Turnkey Home, Flat & Duplex Interior Design in Bhubaneswar',
+      serviceType: 'Residential & Duplex Interior Design',
       provider: { '@id': 'https://clayandbricks.com/#localbusiness' },
-      areaServed: [
-        { '@type': 'City', name: 'Bhubaneswar' },
-        { '@type': 'Place', name: 'Patia, Bhubaneswar' },
-        { '@type': 'Place', name: 'Saheed Nagar, Bhubaneswar' },
-        { '@type': 'Place', name: 'Jayadev Vihar, Bhubaneswar' },
-        { '@type': 'Place', name: 'Nayapalli, Bhubaneswar' },
-        { '@type': 'Place', name: 'Chandrasekharpur, Bhubaneswar' },
-        { '@type': 'Place', name: 'Khandagiri, Bhubaneswar' },
-        { '@type': 'Place', name: 'Shree Vihar, Bhubaneswar' },
-      ],
+      areaServed: { '@type': 'City', name: 'Bhubaneswar' },
       description:
-        'Full-scope luxury interior design and turnkey contracting in Bhubaneswar. Includes spatial planning, 4K 3D digital twins, factory-made German CNC joinery, Italian marble laying, false ceilings, and 10-year warranty.',
+        'Full-scope residential, flat, villa, and duplex interior design in Bhubaneswar featuring 4K 3D digital twins, German CNC factory millwork, double-height treatments, and a 10-year warranty.',
       url: 'https://clayandbricks.com/services/interior-design-bhubaneswar',
       offers: {
         '@type': 'AggregateOffer',
@@ -86,50 +59,42 @@ const pageSchema = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Which is the best interior designing company in Bhubaneswar for turnkey luxury homes?',
+          name: 'What is included in your turnkey home and duplex interior packages in Bhubaneswar?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Clay and Bricks Pvt Ltd is recognized as Bhubaneswar’s leading turnkey interior designing company. Unlike aggregators or independent brokers, Clay and Bricks provides single-point turnkey accountability — managing everything from 3D digital twins and Vastu layout to in-house factory millwork fabrication, Italian marble laying, and comprehensive structural execution under a 10-Year Warranty.',
+            text: 'Every turnkey package covers laser measurement, Vastu-aligned 2D layouts, 4K 3D renders, fixed itemized BOQs, factory CNC modular kitchens and wardrobes (IS 710 BWP ply), false ceilings, electrical/lighting design, custom staircase or double-height treatments for duplexes, and white-glove installation.',
           },
         },
         {
           '@type': 'Question',
-          name: 'What is the cost of interior design in Bhubaneswar per sq ft in 2026?',
+          name: 'Do you design double-height living rooms and staircases for duplex homes in Bhubaneswar?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Turnkey interior design costs in Bhubaneswar typically range from ₹1,800 to ₹3,500+ per sq ft. Standard luxury residential apartments start from ₹1,800/sq ft (₹5.5L – ₹12.5L for 2 BHK; ₹12.5L – ₹28L for 3 BHK). Ultra-luxury duplexes and private villas range from ₹2,800 to ₹4,500+ per sq ft.',
+            text: 'Yes. We design both floors of duplex and villa homes simultaneously—including double-height living room wall cladding, statement chandelier engineering, floating steel/timber/glass staircases, and Vastu-compliant upper-level bedroom suites.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How does Clay and Bricks differ from aggregators like Livspace or local carpenters?',
+          name: 'How is Clay and Bricks different from aggregator brands or local Bhubaneswar carpenters?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Unlike aggregators who outsource work to third-party subcontractors, Clay and Bricks operates with dedicated in-house civil engineers, interior architects, and precision factory manufacturing using German CNC machinery to ±1mm tolerance with boiling water-proof (IS 710 BWP) ply and branded hardware.',
+            text: 'Unlike aggregators that subcontract execution or local carpenters who saw boards manually on your apartment floor, our in-house team designs in 3D, manufactures cabinetry in our facility on German CNC machines to ±1mm accuracy using IS 710 marine plywood, and backs execution with a written 10-year warranty.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How long does a complete turnkey home interior project take to complete in Bhubaneswar?',
+          name: 'Can you customize interior packages for 2 BHK or 3 BHK flats in Patia, Saheed Nagar, or Jayadev Vihar?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'A typical 2 to 3 BHK luxury apartment (1,200 – 2,200 sq ft) takes 60 to 90 days from finalized 3D design sign-off to handover. A large duplex or independent villa (3,500 – 9,500 sq ft) takes approximately 14 to 20 weeks.',
+            text: 'Yes. Every quote is tailored to your flat floor plan and lifestyle—whether you need modular kitchen and wardrobes only or a full turnkey flat transformation with marble, pooja mandir, and concealed lighting.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Do you do Vastu-compliant interior design in Bhubaneswar?',
+          name: 'Can I visit an active project site or your Jharpada studio before signing?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes, Vastu compliance is integrated at the layout and planning stage for every project where required. Room orientations, kitchen and mandir placement, main door direction, and lighting flow are harmonized with Vastu Shastra principles.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Which areas of Bhubaneswar do you serve for interior design?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'We serve all major localities including Patia, Saheed Nagar, Jayadev Vihar, Nayapalli, Shree Vihar, Chandrasekharpur, Khandagiri, Rasulgarh, and Jharpada, as well as Cuttack and Puri.',
+            text: 'Yes. You can visit our studio at Lane 1, Mahadev Nagar, Jharpada, Bhubaneswar to inspect plywood grades, Blum hardware, marble samples, and PVD brass finishes, or request a guided walkthrough of an active site in Bhubaneswar.',
           },
         },
       ],
@@ -140,25 +105,19 @@ const pageSchema = {
 export default function InteriorDesignBhubaneswarPage() {
   return (
     <>
-      {/* Structured Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema).replace(/</g, '\\u003c') }}
       />
 
-      {/* Breadcrumb Schema */}
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: '/' },
           { name: 'Services', url: '/services' },
-          {
-            name: 'Interior Design in Bhubaneswar',
-            url: '/services/interior-design-bhubaneswar',
-          },
+          { name: 'Home & Duplex Interiors', url: '/services/interior-design-bhubaneswar' },
         ]}
       />
 
-      {/* World-Class Interior Company Showcase */}
       <InteriorCompanyShowcase />
     </>
   );

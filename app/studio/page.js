@@ -5,19 +5,19 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Architecture Studio & Design Philosophy',
+  title: 'About Studio, Factory CNC Craft & Process — Bhubaneswar',
   description:
-    '15 years of luxury architectural practice and interior craft rooted in the material vernacular of Odisha. Meet the architects and civil engineers behind Clay and Bricks in Bhubaneswar.',
+    'Founded in 2010 in Bhubaneswar, Clay and Bricks unites interior architects, German CNC factory millwork, 3D digital twins, and civil engineers under single-point turnkey accountability.',
   path: '/studio',
 });
 
 export default function StudioPage() {
   return (
-    <div style={{ paddingTop: 'clamp(80px, 12vh, 120px)' }}>
+    <div style={{ paddingTop: 'clamp(80px, 10vh, 110px)' }}>
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: '/' },
-          { name: 'Studio & Philosophy', url: '/studio' },
+          { name: 'Studio & Craft', url: '/studio' },
         ]}
       />
       <StudioNarrative />

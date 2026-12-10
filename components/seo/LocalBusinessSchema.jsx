@@ -3,27 +3,18 @@ export default function LocalBusinessSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': [
-          'InteriorDesigner',
-          'LocalBusiness',
-          'ProfessionalService',
-          'HomeAndConstructionBusiness',
-          'GeneralContractor',
-        ],
+        '@type': ['InteriorDesigner', 'HomeAndConstructionBusiness'],
         '@id': 'https://clayandbricks.com/#localbusiness',
         name: 'Clay and Bricks',
-        alternateName: [
-          'Clay and Bricks Pvt Ltd',
-          'Clay & Bricks',
-        ],
+        alternateName: ['Clay and Bricks Pvt Ltd', 'Clay & Bricks'],
         legalName: 'Clay and Bricks Pvt Ltd',
-        slogan: 'Luxury Interior Design, Architecture & Turnkey Construction in Odisha',
+        slogan: 'Luxury Interior Design, Modular Kitchens & Turnkey Architecture in Bhubaneswar',
         url: 'https://clayandbricks.com',
         logo: 'https://clayandbricks.com/logo.png',
-        image: 'https://clayandbricks.com/hero-bg.jpg',
+        image: 'https://clayandbricks.com/hero-luxury-interior.jpg',
         foundingDate: '2010',
         description:
-          "Turnkey interior design, architecture, and civil construction studio in Bhubaneswar, Odisha. Delivering bespoke residential interiors, factory modular kitchens, 2/3 BHK flats, and luxury villas with a 10-year structural warranty.",
+          'Turnkey interior design, German CNC modular kitchens, and supporting architectural design studio in Bhubaneswar, Odisha. Delivering 2/3 BHK flats, duplexes, and luxury villas with a 10-year structural warranty.',
         telephone: '+91-88673-55661',
         email: 'hi.clayandbricks@gmail.com',
         priceRange: '₹₹₹₹',
@@ -32,13 +23,12 @@ export default function LocalBusinessSchema() {
         knowsAbout: [
           'Turnkey Luxury Interior Design',
           'Modular Kitchen Design',
-          'Duplex Villa Interior Design',
-          'Apartment & Flat Interior Design',
+          'Apartment & Duplex Interior Design',
           'Vastu Compliant Interior Architecture',
           'Factory CNC Precision Millwork',
           'Italian Marble Laying & Floor Treatments',
           '3D Architectural Visualization & Digital Twins',
-          'Residential Civil Construction',
+          'Villa Architecture & BDA Sanction Drawings',
           'Commercial Office Interior Design',
         ],
         address: {
@@ -61,30 +51,19 @@ export default function LocalBusinessSchema() {
             latitude: 20.2783,
             longitude: 85.8643,
           },
-          geoRadius: '80000',
+          geoRadius: '20000',
         },
         hasMap: 'https://share.google/WEiFrgyIf4abzrGw2',
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: [
-              'Monday',
-              'Tuesday',
-              'Wednesday',
-              'Thursday',
-              'Friday',
-              'Saturday',
-            ],
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
             opens: '10:00',
             closes: '19:30',
           },
         ],
         areaServed: [
           { '@type': 'City', name: 'Bhubaneswar' },
-          { '@type': 'City', name: 'Cuttack' },
-          { '@type': 'City', name: 'Puri' },
-          { '@type': 'AdministrativeArea', name: 'Khordha' },
-          { '@type': 'AdministrativeArea', name: 'Odisha' },
           { '@type': 'Place', name: 'Patia, Bhubaneswar' },
           { '@type': 'Place', name: 'Saheed Nagar, Bhubaneswar' },
           { '@type': 'Place', name: 'Jayadev Vihar, Bhubaneswar' },
@@ -93,21 +72,22 @@ export default function LocalBusinessSchema() {
           { '@type': 'Place', name: 'Shree Vihar, Bhubaneswar' },
           { '@type': 'Place', name: 'Jharpada, Bhubaneswar' },
           { '@type': 'Place', name: 'Chandrasekharpur, Bhubaneswar' },
+          { '@type': 'Place', name: 'Patharagadia, Bhubaneswar' },
           { '@type': 'Place', name: 'Rasulgarh, Bhubaneswar' },
         ],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Architectural, Interior & Construction Services',
+          name: 'Bhubaneswar Interior Design & Architecture Services',
           itemListElement: [
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
                 '@id': 'https://clayandbricks.com/services/interior-design-bhubaneswar/#service',
-                name: 'Turnkey Luxury Interior Design',
+                name: 'Home, Flat & Duplex Interior Design in Bhubaneswar',
                 serviceType: 'Interior Design',
                 description:
-                  'Comprehensive residential and duplex interior design, spatial planning, modular cabinetry, and turnkey styling in Bhubaneswar.',
+                  'Comprehensive apartment, duplex, and villa interior design, 3D digital twins, modular cabinetry, and turnkey styling in Bhubaneswar.',
                 areaServed: { '@type': 'City', name: 'Bhubaneswar' },
                 url: 'https://clayandbricks.com/services/interior-design-bhubaneswar',
               },
@@ -116,47 +96,11 @@ export default function LocalBusinessSchema() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                '@id': 'https://clayandbricks.com/services/civil-construction-bhubaneswar/#service',
-                name: 'Structural Civil Construction',
-                serviceType: 'Construction',
-                description:
-                  'End-to-end residential civil construction, deep foundation piling, RCC framing, and 10-year structural warranty in Odisha.',
-                areaServed: { '@type': 'City', name: 'Bhubaneswar' },
-                url: 'https://clayandbricks.com/services/civil-construction-bhubaneswar',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                '@id': 'https://clayandbricks.com/services/architectural-design-bhubaneswar/#service',
-                name: 'Architectural Elevation & Planning',
-                serviceType: 'Architecture',
-                description:
-                  'Contemporary villa architecture, BDA approval drawings, climate-responsive facades using laterite and sandstone.',
-                areaServed: { '@type': 'City', name: 'Bhubaneswar' },
-                url: 'https://clayandbricks.com/services/architectural-design-bhubaneswar',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                name: '3D Architectural Digital Twins & Visualization',
-                serviceType: '3D Visualization',
-                description:
-                  'Raytraced lighting simulations, millimeter-accurate 3D modeling, and walkthroughs before breaking ground.',
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
                 '@id': 'https://clayandbricks.com/services/modular-kitchen-bhubaneswar/#service',
-                name: 'Bespoke Modular Kitchens',
+                name: 'Modular Kitchen Design in Bhubaneswar',
                 serviceType: 'Modular Kitchen Design',
                 description:
-                  'Factory-engineered precision modular kitchens, wardrobes, and brass-detailed joinery using marine-grade BWP ply.',
+                  'Factory-engineered precision modular kitchens using IS 710 marine BWP ply and Blum/Hafele hardware in Bhubaneswar.',
                 areaServed: { '@type': 'City', name: 'Bhubaneswar' },
                 url: 'https://clayandbricks.com/services/modular-kitchen-bhubaneswar',
               },
@@ -165,11 +109,24 @@ export default function LocalBusinessSchema() {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
+                '@id': 'https://clayandbricks.com/services/architectural-design-bhubaneswar/#service',
+                name: 'Architectural Design & Supporting Civil Build in Bhubaneswar',
+                serviceType: 'Architecture & Construction',
+                description:
+                  'Villa architecture, BDA approval drawings, laterite & sandstone facades, and supporting turnkey RCC construction in Bhubaneswar.',
+                areaServed: { '@type': 'City', name: 'Bhubaneswar' },
+                url: 'https://clayandbricks.com/services/architectural-design-bhubaneswar',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
                 '@id': 'https://clayandbricks.com/services/commercial-interior-design/#service',
-                name: 'Commercial Interior Design',
+                name: 'Commercial & Office Interior Design in Bhubaneswar',
                 serviceType: 'Commercial Interior Design',
                 description:
-                  'Corporate offices, retail spaces, and hospitality interior design in Bhubaneswar and Odisha.',
+                  'Corporate offices, executive boardrooms, retail showrooms, and hospitality interiors in Bhubaneswar.',
                 areaServed: { '@type': 'City', name: 'Bhubaneswar' },
                 url: 'https://clayandbricks.com/services/commercial-interior-design',
               },
@@ -178,7 +135,7 @@ export default function LocalBusinessSchema() {
         },
         sameAs: [
           'https://share.google/WEiFrgyIf4abzrGw2',
-          'https://www.instagram.com/clayandbricks',
+          'https://www.instagram.com/clayandbricks_/',
           'https://www.facebook.com/clayandbricks',
           'https://www.linkedin.com/company/clayandbricks',
         ],
@@ -199,7 +156,7 @@ export default function LocalBusinessSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, '\\u003c') }}
     />
   );
 }

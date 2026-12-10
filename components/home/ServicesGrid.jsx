@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Home, Building2, Cpu, Layers, HardHat, Compass, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Home, Layers, Compass, Building2, ArrowUpRight } from 'lucide-react';
 import SectionLabel from '@/components/ui/SectionLabel';
 
 const SERVICES = [
@@ -11,10 +11,11 @@ const SERVICES = [
     href: '/services/interior-design-bhubaneswar',
     icon: Home,
     number: '01',
-    title: 'Turnkey Luxury Interior Design',
-    badge: 'Premier Service in Bhubaneswar',
+    title: 'Home, Flat & Duplex Interiors',
+    badge: 'Primary Specialty · From ₹1,800 / sq ft',
     accent: 'var(--gold)',
-    description: 'End-to-end residential interiors for flats, duplexes & villas. 3D digital twins, Italian marble, and bespoke styling with a 10-year warranty.',
+    description:
+      'Complete turnkey interior design for 2 BHK/3 BHK apartments, duplexes, and villas in Bhubaneswar with 3D digital twins, factory millwork, and Vastu planning.',
   },
   {
     id: 'modular-kitchens',
@@ -22,49 +23,32 @@ const SERVICES = [
     icon: Layers,
     number: '02',
     title: 'Precision Modular Kitchens',
-    badge: 'German CNC Joinery',
+    badge: 'IS 710 Marine BWP Ply + Blum',
     accent: 'var(--terracotta)',
-    description: 'Factory-engineered acrylic and veneer cabinetry, Blum soft-close fittings, Calacatta quartz countertops, and anti-humidity IS 710 ply.',
-  },
-  {
-    id: 'duplex-interiors',
-    href: '/services/duplex-interior-design',
-    icon: Sparkles,
-    number: '03',
-    title: 'Duplex & Luxury Villa Interiors',
-    badge: 'Signature Estates',
-    accent: 'var(--gold)',
-    description: 'Double-height living rooms, floating cantilever stairs, bespoke acoustic panelling, and customized pooja sanctums.',
-  },
-  {
-    id: 'factory-millwork',
-    href: '/expertise',
-    icon: Cpu,
-    number: '04',
-    title: 'In-House Factory Millwork',
-    badge: '±1mm Precision',
-    accent: 'var(--terracotta)',
-    description: 'Precision-fabricated in our private Bhubaneswar facility, eliminating on-site carpenter delays and messy dust.',
+    description:
+      'CNC-machined modular kitchens built in our facility to resist Bhubaneswar humidity, fitted with Blum/Hafele hardware and Calacatta quartz or marble.',
   },
   {
     id: 'architectural-design',
     href: '/services/architectural-design-bhubaneswar',
     icon: Compass,
-    number: '05',
-    title: 'Architectural Elevation & Planning',
-    badge: 'BDA & BMC Approvals',
+    number: '03',
+    title: 'Architecture & Civil Build',
+    badge: 'CoA Architects & BDA Sanctions',
     accent: 'var(--gold)',
-    description: 'Contemporary elevations, climate-adaptive vernacular facades, and statutory sanction dossiers for residential plots.',
+    description:
+      'Villa elevations, BDA approval drawings, and supporting RCC turnkey civil construction engineered for Odisha climate with a 10-year structural warranty.',
   },
   {
-    id: 'civil-construction',
-    href: '/services/civil-construction-bhubaneswar',
-    icon: HardHat,
-    number: '06',
-    title: 'Turnkey Civil Construction',
-    badge: 'Secondary Structural Scope',
+    id: 'commercial-interiors',
+    href: '/services/commercial-interior-design',
+    icon: Building2,
+    number: '04',
+    title: 'Commercial & Office Design',
+    badge: 'Offices, Retail & Hospitality',
     accent: 'var(--terracotta)',
-    description: 'Seismic RCC framing and foundation engineering under licensed civil engineers supporting our turnkey interior deliveries.',
+    description:
+      'Executive offices, showrooms, clinics, and hospitality spaces across Bhubaneswar built with acoustic zoning and high-durability commercial finishes.',
   },
 ];
 
@@ -74,172 +58,151 @@ export default function ServicesGrid() {
       id="services"
       style={{
         background: 'var(--charcoal)',
-        padding: 'clamp(80px, 12vh, 180px) clamp(16px, 4.5vw, 120px)',
-        position: 'relative',
-        overflow: 'hidden',
+        padding: 'clamp(64px, 10vh, 110px) clamp(16px, 4.5vw, 72px)',
       }}
     >
-      {/* Global architectural grid lines */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: 'clamp(24px, 4vw, 60px)', width: '1px', background: 'rgba(255,255,255,0.03)' }} />
-      <div style={{ position: 'absolute', top: 0, bottom: 0, right: 'clamp(24px, 4vw, 60px)', width: '1px', background: 'rgba(255,255,255,0.03)' }} />
-
-      <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative' }}>
-        {/* Section Header */}
+      <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
             flexWrap: 'wrap',
-            gap: '24px',
-            marginBottom: 'clamp(60px, 10vh, 100px)',
+            gap: '20px',
+            marginBottom: 'clamp(36px, 5vh, 56px)',
           }}
         >
           <div>
-            <SectionLabel number="02" label="Interior & Turnkey Disciplines" color="var(--gold)" />
+            <SectionLabel number="02" label="Our Bhubaneswar Services" color="var(--gold)" />
             <h2
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(2.8rem, 5vw, 5.5rem)',
+                fontSize: 'clamp(2.1rem, 4.5vw, 4rem)',
                 fontWeight: 300,
                 color: 'var(--off-white)',
-                lineHeight: 1.05,
-                marginTop: '20px',
+                lineHeight: 1.08,
+                marginTop: '14px',
                 letterSpacing: '-0.02em',
               }}
             >
-              Interior Design & <br /> <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Turnkey Living.</em>
+              Interiors First.{' '}
+              <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>Turnkey Complete.</em>
             </h2>
           </div>
+
+          <Link
+            href="/services"
+            data-cursor-expand
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              fontFamily: 'var(--font-sans)',
+              fontSize: '0.8rem',
+              fontWeight: 600,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: 'var(--gold)',
+              textDecoration: 'none',
+              borderBottom: '1px solid rgba(184,151,90,0.45)',
+              paddingBottom: '4px',
+            }}
+          >
+            <span>Compare All Services</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Services Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: 'clamp(32px, 4vw, 48px)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 'clamp(16px, 2.5vw, 24px)',
           }}
         >
           {SERVICES.map((svc, idx) => {
             const Icon = svc.icon;
             return (
-              <Link
+              <motion.div
                 key={svc.id}
-                href={svc.href}
-                style={{ textDecoration: 'none', display: 'flex' }}
-                aria-label={`Explore ${svc.title}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '0px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
               >
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '0px' }}
-                  transition={{ duration: 0.6, delay: (idx % 3) * 0.1, ease: [0.25, 1, 0.35, 1] }}
+                <Link
+                  href={svc.href}
+                  data-cursor-expand
                   style={{
-                    position: 'relative',
-                    padding: 'clamp(28px, 4vw, 60px) clamp(16px, 3.5vw, 40px)',
-                    background: 'rgba(26,24,24,0.4)',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                    borderRadius: '0',
-                    overflow: 'hidden',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    minHeight: 'clamp(320px, 38vh, 390px)',
-                    width: '100%',
-                    cursor: 'pointer',
+                    justifyContent: 'space-between',
+                    height: '100%',
+                    padding: 'clamp(24px, 3vw, 34px)',
+                    background: '#1d1c19',
+                    border: '1px solid rgba(242,237,232,0.09)',
+                    borderRadius: '4px',
+                    textDecoration: 'none',
                   }}
-                  whileHover="hover"
                 >
-                  {/* Massive Typographic Watermark */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '-5%',
-                      right: '-5%',
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: 'clamp(10rem, 15vw, 16rem)',
-                      fontWeight: 300,
-                      color: 'rgba(255,255,255,0.02)',
-                      zIndex: 0,
-                      pointerEvents: 'none',
-                      lineHeight: 1,
-                    }}
-                  >
-                    {svc.number}
-                  </div>
-
-                  {/* Subtle Hover Gradient */}
-                  <motion.div
-                    variants={{
-                      hover: { opacity: 1 },
-                    }}
-                    initial={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      background: `radial-gradient(circle at center, ${svc.accent}15 0%, transparent 70%)`,
-                      zIndex: 0,
-                      pointerEvents: 'none',
-                    }}
-                  />
-
-                  <div style={{ position: 'relative', zIndex: 10 }}>
+                  <div>
                     <div
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        marginBottom: 'clamp(36px, 5vh, 52px)',
+                        marginBottom: '24px',
                       }}
                     >
                       <div
                         style={{
-                          width: '48px',
-                          height: '48px',
+                          width: '44px',
+                          height: '44px',
                           borderRadius: '50%',
-                          background: 'rgba(255,255,255,0.03)',
-                          border: '1px solid rgba(255,255,255,0.08)',
+                          background: 'rgba(184,151,90,0.08)',
+                          border: '1px solid rgba(184,151,90,0.28)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           color: svc.accent,
                         }}
                       >
-                        <Icon size={22} strokeWidth={1.5} />
+                        <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
                       </div>
-
-                      <div
+                      <span
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '0.72rem',
-                          letterSpacing: '0.12em',
-                          textTransform: 'uppercase',
-                          color: svc.accent,
-                          fontWeight: 600,
+                          fontFamily: 'var(--font-serif)',
+                          fontSize: '1.6rem',
+                          fontWeight: 300,
+                          color: 'rgba(242,237,232,0.28)',
                         }}
                       >
-                        <span>{svc.badge}</span>
-                        <ArrowUpRight size={14} />
-                      </div>
+                        {svc.number}
+                      </span>
                     </div>
+
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: '0.7rem',
+                        fontWeight: 600,
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        color: svc.accent,
+                        marginBottom: '8px',
+                      }}
+                    >
+                      {svc.badge}
+                    </p>
 
                     <h3
                       style={{
                         fontFamily: 'var(--font-serif)',
-                        fontSize: 'clamp(1.6rem, 2vw, 2rem)',
-                        fontWeight: 300,
+                        fontSize: 'clamp(1.45rem, 2vw, 1.8rem)',
+                        fontWeight: 400,
                         color: 'var(--off-white)',
-                        marginBottom: '16px',
-                        lineHeight: 1.15,
-                        letterSpacing: '-0.01em',
+                        lineHeight: 1.18,
+                        marginBottom: '12px',
                       }}
                     >
                       {svc.title}
@@ -248,18 +211,36 @@ export default function ServicesGrid() {
                     <p
                       style={{
                         fontFamily: 'var(--font-sans)',
-                        fontSize: '0.95rem',
-                        lineHeight: 1.7,
-                        color: 'rgba(242,237,232,0.65)',
-                        fontWeight: 300,
-                        maxWidth: '92%',
+                        fontSize: '0.9rem',
+                        lineHeight: 1.65,
+                        color: 'rgba(242,237,232,0.72)',
                       }}
                     >
                       {svc.description}
                     </p>
                   </div>
-                </motion.div>
-              </Link>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      marginTop: '24px',
+                      paddingTop: '14px',
+                      borderTop: '1px solid rgba(242,237,232,0.07)',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      color: 'var(--gold)',
+                    }}
+                  >
+                    <span>Explore Service</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>

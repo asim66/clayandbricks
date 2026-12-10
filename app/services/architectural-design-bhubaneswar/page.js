@@ -3,13 +3,13 @@ import ServicePageLayout from '@/components/services/ServicePageLayout';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
-  title: 'Architects in Bhubaneswar | Villa & Residential Architecture',
+  title: 'Architects & Turnkey Civil Build in Bhubaneswar | BDA Approvals',
   description:
-    'CoA-registered architects in Bhubaneswar. Villa architecture, BDA approval drawings, contemporary facades, and climate-responsive design using laterite, sandstone, and local materials in Odisha.',
+    'CoA-registered architects and structural engineers in Bhubaneswar. Villa architecture, BDA/BMC approval drawings, laterite & sandstone facades, and supporting turnkey RCC construction.',
   path: '/services/architectural-design-bhubaneswar',
-  ogTitle: 'Architects in Bhubaneswar | Clay and Bricks Architecture Studio',
+  ogTitle: 'Architects & Turnkey Civil Build in Bhubaneswar | Clay and Bricks',
   ogDescription:
-    'Contemporary villa and residential architectural design in Bhubaneswar, Odisha. BDA approval, 3D visualization, and turnkey delivery.',
+    'Villa architecture, BDA sanction drawings, and supporting turnkey civil construction in Bhubaneswar with a 10-year structural warranty.',
 });
 
 const serviceSchema = {
@@ -18,15 +18,12 @@ const serviceSchema = {
     {
       '@type': 'Service',
       '@id': 'https://clayandbricks.com/services/architectural-design-bhubaneswar/#service',
-      name: 'Architectural Design in Bhubaneswar',
-      serviceType: 'Architecture',
+      name: 'Architectural Design & Turnkey Civil Build in Bhubaneswar',
+      serviceType: 'Architecture & Civil Construction',
       provider: { '@id': 'https://clayandbricks.com/#localbusiness' },
-      areaServed: [
-        { '@type': 'City', name: 'Bhubaneswar' },
-        { '@type': 'AdministrativeArea', name: 'Odisha' },
-      ],
+      areaServed: { '@type': 'City', name: 'Bhubaneswar' },
       description:
-        'Contemporary villa and residential architecture in Bhubaneswar — spatial planning, BDA approval drawings, elevation design, 3D visualization, and construction documentation.',
+        'Council of Architecture registered residential architecture, BDA approval drawings, facade elevation design, and supporting RCC civil construction in Bhubaneswar.',
       url: 'https://clayandbricks.com/services/architectural-design-bhubaneswar',
     },
   ],
@@ -39,54 +36,56 @@ export default function ArchitecturalDesignBhubaneswarPage() {
         items={[
           { name: 'Home', url: '/' },
           { name: 'Services', url: '/services' },
-          { name: 'Architectural Design — Bhubaneswar', url: '/services/architectural-design-bhubaneswar' },
+          { name: 'Architecture & Civil Build', url: '/services/architectural-design-bhubaneswar' },
         ]}
       />
       <ServicePageLayout
-        heroTagline="Architecture Studio — Bhubaneswar, Odisha"
-        title={<>Architectural Design<br /><em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>in Bhubaneswar</em></>}
-        subtitle="Residences that are as rigorously engineered as they are beautiful. Clay & Bricks brings a decade and a half of architectural practice in Odisha — designing villas, duplexes, and commercial buildings that respond to the local climate, honour the Odishan material vernacular, and are built to stand for generations."
-        description="Architecture Rooted in Place, Built for Permanence"
+        heroTagline="Architecture & Supporting Civil Build · Bhubaneswar"
+        title={
+          <>
+            Architectural Design &amp; Civil Build{' '}
+            <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>in Bhubaneswar.</em>
+          </>
+        }
+        subtitle="Building a custom villa or remodeling a plot before interior execution? Our Council of Architecture (CoA) architects and licensed civil engineers deliver BDA-sanctioned drawings, climate-responsive elevations, and turnkey RCC structures under one roof."
+        description="Seamless Bridge from Raw Plot to Finished Interiors"
         longDescription={`
-          <p>A great house begins before a single brick is laid. It begins with understanding the site — its orientation to the sun, prevailing wind direction, the quality of soil beneath, the neighbourhood character, and the specific dreams of those who will call it home.</p>
-          <p style="margin-top:16px">Clay & Bricks is a registered architectural practice in Bhubaneswar with licensed architects under the Council of Architecture (CoA). Our portfolio ranges from intimate 1,800 sq ft urban homes to sprawling 12,000 sq ft villa estates and boutique commercial projects across Odisha.</p>
-          <p style="margin-top:16px">We prepare all architectural drawings required for BDA (Bhubaneswar Development Authority) sanction — including site plan, floor plan, elevation, section, and structural stability certificate. Our knowledge of BDA building bylaws, FAR regulations, and setback requirements means your project moves through approvals without delays.</p>
-          <p style="margin-top:16px">Our architectural design is inseparable from material culture. We incorporate laterite stone, sandstone, Kota, and locally-sourced timber in contemporary elevations that are unmistakably Odishan without being derivative. The result is architecture that belongs to its place.</p>
+          <p>When homeowners hire separate architects, structural engineers, civil contractors, and interior designers, delays and design mismatches happen at every handoff. Walls land in the wrong spot for cabinetry, beams clash with false ceilings, and budgets escalate.</p>
+          <p style="margin-top:16px">At Clay &amp; Bricks, architecture and supporting civil build exist to give our turnkey interiors a flawless structural foundation. Our CoA-registered architects prepare full BDA (Bhubaneswar Development Authority) and BMC sanction dossiers—covering FAR rules, setbacks, stability certificates, and elevation design tailored to Bhubaneswar's tropical sun and monsoon winds.</p>
+          <p style="margin-top:16px">When you commission us for ground-up villa construction in Bhubaneswar, our in-house civil team handles geotechnical soil testing, seismic-grade M25/M30 RCC framing, multi-layer waterproofing, and red brick or AAC block masonry—starting from ₹2,200/sq ft for core structure and ₹3,800+/sq ft for comprehensive villa construction in 2026.</p>
         `}
         benefits={[
-          'Council of Architecture (CoA) registered architects',
-          'Complete BDA sanction drawing package prepared in-house',
-          'Deep familiarity with BDA bylaws, FAR limits, and approval processes',
-          'Climate-responsive design for Odisha\'s tropical heat and monsoon',
-          'Material sourcing from Odisha — laterite, sandstone, Kota, teak',
-          '3D walkthroughs and flyovers before construction begins',
-          'Integrated structural engineering — architecture and structure designed together',
-          'Seamless transition from architectural to interior design scope',
+          'Council of Architecture (CoA) registered architects in Bhubaneswar',
+          'Complete BDA & BMC approval drawing package prepared in-house',
+          'Vastu-aligned spatial planning, cross-ventilation & solar orientation',
+          'Indigenous laterite, sandstone & contemporary facade detailing',
+          'Supporting turnkey RCC construction with licensed civil supervision',
+          '10-Year Structural & Waterproofing Warranty on turnkey builds',
         ]}
         process={[
-          { title: 'Site Analysis', desc: 'Sun path study, wind analysis, soil type, water table, views, and neighbourhood context mapping.' },
-          { title: 'Concept Design', desc: 'Sketch explorations, massing studies, and the first 3D concept model — defining the building\'s character.' },
-          { title: 'Design Development', desc: 'Detailed floor plans, elevation design, section cuts, and material palette. Client review and iteration.' },
-          { title: 'BDA Drawing Preparation', desc: 'Complete BDA-compliant drawing set — site plan, architectural plan, elevation, section, and structural drawings.' },
-          { title: 'Construction Documentation', desc: 'Full working drawings, material specifications, and BOQ for contractor tendering and site execution.' },
-          { title: 'Site Supervision', desc: 'Periodic architectural site supervision to ensure the built work matches the design intent throughout construction.' },
+          { title: 'Plot & Soil Assessment', desc: 'Sun-path study, prevailing wind direction, setback analysis, and geotechnical soil bearing tests.' },
+          { title: 'Concept & 3D Massing', desc: 'Vastu floor plans, facade elevations, and full exterior-to-interior 3D visualization.' },
+          { title: 'BDA Sanction Package', desc: 'Submission-ready architectural, structural, and stability drawings aligned with BDA bylaws.' },
+          { title: 'Structural Execution (If Turnkey)', desc: 'Anti-termite treatment, pile/raft foundations, RCC framing, and triple-layer waterproofing.' },
+          { title: 'MEP & Envelope', desc: 'Concealed VRV/VRF HVAC conduits, electrical rough-ins, glazing, and facade stone cladding.' },
+          { title: 'Seamless Interior Transition', desc: 'Our interior studio takes over immediately with zero structural rework required.' },
         ]}
         faqs={[
           {
-            q: 'How much does an architect charge in Bhubaneswar?',
-            a: 'Architectural fees in Bhubaneswar typically range from 5% to 10% of the total construction cost, or can be charged as a fixed fee per sq ft (₹50–₹150/sq ft) depending on the scope. Fees cover concept design, development drawings, BDA submission drawings, and construction documentation. Clay & Bricks offers integrated architecture and interior design under a single studio — often more cost-effective than engaging separate consultants.',
+            q: 'Do you prepare BDA (Bhubaneswar Development Authority) approval drawings?',
+            a: 'Yes. Our BDA-registered architects prepare the full sanction set—site plans, floor plans, elevations, sections, and structural stability certificates compliant with current BDA setbacks and FAR guidelines.',
           },
           {
-            q: 'How long does BDA approval take in Bhubaneswar?',
-            a: 'BDA architectural sanction typically takes 60–120 days from drawing submission. The timeline depends on plot size, FAR compliance, completeness of the submission package, and current BDA processing load. Our team prepares error-free packages to minimize re-submission delays. We also facilitate BDA liaisoning on your behalf.',
+            q: 'What is the 2026 cost of house construction per sq ft in Bhubaneswar?',
+            a: 'Core residential civil construction in Bhubaneswar starts around ₹2,200–₹2,800 per sq ft for standard specifications, while comprehensive villa builds with premium finishing and interiors range from ₹3,800 to ₹5,500+ per sq ft based on itemized BOQs.',
           },
           {
-            q: 'Do you design duplex and villa homes in Bhubaneswar?',
-            a: 'Yes. Duplex residences, independent villas, and multi-generational family homes are our primary residential architecture typology. We have completed villa projects ranging from 2,400 sq ft to 12,000+ sq ft across Shree Vihar, Patia, Nayapalli, and Chandaka in Bhubaneswar, and in Cuttack and the Puri coastal corridor.',
+            q: 'Can I hire Clay and Bricks for architectural design only if I already have a contractor?',
+            a: 'Yes. You can engage us for architectural planning, BDA drawings, and working documentation only, or bundle architecture with turnkey interior design and civil execution for single-point accountability.',
           },
           {
-            q: 'Can you design a house that is both modern and Vastu-compliant?',
-            a: 'Absolutely. Modern architecture and Vastu compliance are not contradictory. We integrate Vastu principles — room orientation, door placement, kitchen and pooja room positioning, and natural light planning — from the earliest design stage. The result is a home that is spatially efficient, aesthetically contemporary, and harmoniously aligned with traditional Indian spatial principles.',
+            q: 'How long does it take to design and build a duplex or villa in Bhubaneswar?',
+            a: 'Architectural design and BDA approval typically take 2–4 months; ground-up G+1 or duplex villa construction takes 14–20 months including monsoon scheduling, followed by final interior styling.',
           },
         ]}
         schemaData={serviceSchema}

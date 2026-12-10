@@ -1,20 +1,18 @@
 import Hero from '@/components/Hero';
-import WhyChooseUs from '@/components/home/WhyChooseUs';
+import FeaturedProjects from '@/components/home/FeaturedProjects';
 import ServicesGrid from '@/components/home/ServicesGrid';
-import WorkStyle from '@/components/home/WorkStyle';
-import TurnkeyProcess from '@/components/home/TurnkeyProcess';
-import PhilosophyTeaser from '@/components/home/PhilosophyTeaser';
+import TurnkeyAdvantage from '@/components/home/TurnkeyAdvantage';
+import PricingSnapshot from '@/components/home/PricingSnapshot';
 import ClientStories from '@/components/home/ClientStories';
-import LocalFAQ from '@/components/home/LocalFAQ';
 import LocalAreasServed from '@/components/home/LocalAreasServed';
-import ConsultationCTA from '@/components/home/ConsultationCTA';
+import LocalFAQ from '@/components/home/LocalFAQ';
 
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   absoluteTitle: 'Clay and Bricks | Luxury Interior Designers & Architects — Bhubaneswar',
   description:
-    'Luxury interior designers, architects, and turnkey construction studio in Bhubaneswar, Odisha. Bespoke home interiors, modular kitchens, 2/3 BHK flats, duplexes & villa architecture with in-house German CNC millwork and a 10-year structural warranty.',
+    'Turnkey interior designers, modular kitchen specialists, and architects in Bhubaneswar. Bespoke 2/3 BHK flats, duplexes & luxury villas with German CNC factory millwork and a 10-year warranty.',
   path: '/',
   ogImages: [
     {
@@ -29,36 +27,14 @@ export const metadata = buildPageMetadata({
 export default function HomePage() {
   return (
     <>
-      {/* 01. Studio Hero & Identity */}
       <Hero />
-
-      {/* 02. Why Choose Clay & Bricks vs Traditional Contracting */}
-      <WhyChooseUs />
-
-      {/* 03. Comprehensive Turnkey Services & Disciplines */}
+      <FeaturedProjects />
       <ServicesGrid />
-
-      {/* 04. Our Work Style & Material Ethos */}
-      <WorkStyle />
-
-      {/* 05. How We Work — The 4-Stage Turnkey Process */}
-      <TurnkeyProcess />
-
-      {/* 06. Studio Philosophy & Odisha Heritage Dialogue */}
-      <PhilosophyTeaser />
-
-      {/* 07. Client Trust & Testimonials */}
+      <TurnkeyAdvantage />
+      <PricingSnapshot />
       <ClientStories />
-
-      {/* 08. Frequently Asked Questions with Rich Schema */}
-      <LocalFAQ />
-
-      {/* 09. Geographic Reach & Prime Localities Served */}
       <LocalAreasServed />
-
-      {/* 10. Project Consultation & Booking Banner */}
-      <ConsultationCTA />
+      <LocalFAQ />
     </>
   );
 }
-

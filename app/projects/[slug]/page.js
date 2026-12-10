@@ -16,57 +16,15 @@ export async function generateStaticParams() {
 const PROJECT_RELATIONS = {
   'luxury-villa-shree-vihar': {
     serviceSlug: 'interior-design-bhubaneswar',
-    serviceName: 'Turnkey Luxury Interior Design',
-    neighborhoodSlug: 'patia',
-    neighborhoodName: 'Patia / Shree Vihar',
+    serviceName: 'Home & Duplex Interior Design',
   },
   '3-bhk-apartment-laxmi-imperial': {
     serviceSlug: 'interior-design-bhubaneswar',
-    serviceName: 'Apartment & Flat Interior Design',
-    neighborhoodSlug: 'patia',
-    neighborhoodName: 'Patia',
+    serviceName: 'Home & Apartment Interior Design',
   },
   'bibhu-babu-villa': {
-    serviceSlug: 'duplex-interior-design',
+    serviceSlug: 'interior-design-bhubaneswar',
     serviceName: 'Duplex & Villa Interior Design',
-    neighborhoodSlug: 'jayadev-vihar',
-    neighborhoodName: 'Jayadev Vihar',
-  },
-  'laterite-villa': {
-    serviceSlug: 'civil-construction-bhubaneswar',
-    serviceName: 'Civil Construction & RCC Engineering',
-    neighborhoodSlug: 'nayapalli',
-    neighborhoodName: 'Nayapalli',
-  },
-  'brass-noir-kitchen': {
-    serviceSlug: 'modular-kitchen-bhubaneswar',
-    serviceName: 'Factory Modular Kitchens',
-    neighborhoodSlug: 'saheed-nagar',
-    neighborhoodName: 'Saheed Nagar',
-  },
-  'terracotta-sanctuary': {
-    serviceSlug: 'duplex-interior-design',
-    serviceName: 'Turnkey Residential Interiors',
-    neighborhoodSlug: 'khandagiri',
-    neighborhoodName: 'Khandagiri',
-  },
-  'stone-office-janpath': {
-    serviceSlug: 'commercial-interior-design',
-    serviceName: 'Corporate & Commercial Interiors',
-    neighborhoodSlug: 'saheed-nagar',
-    neighborhoodName: 'Janpath / Saheed Nagar',
-  },
-  'forest-pool-villa': {
-    serviceSlug: 'architectural-design-bhubaneswar',
-    serviceName: 'Contemporary Villa Architecture',
-    neighborhoodSlug: 'chandrasekharpur',
-    neighborhoodName: 'Chandrasekharpur',
-  },
-  'konark-boutique-hotel': {
-    serviceSlug: 'commercial-interior-design',
-    serviceName: 'Commercial & Hospitality Architecture',
-    neighborhoodSlug: 'nayapalli',
-    neighborhoodName: 'Bhubaneswar Central',
   },
 };
 
@@ -105,9 +63,7 @@ export default async function ProjectDetailPage({ params }) {
 
   const relation = PROJECT_RELATIONS[slug] || {
     serviceSlug: 'interior-design-bhubaneswar',
-    serviceName: 'Turnkey Luxury Interior Design',
-    neighborhoodSlug: 'patia',
-    neighborhoodName: 'Bhubaneswar',
+    serviceName: 'Home & Duplex Interior Design',
   };
 
   // Find next project for seamless navigation
@@ -152,7 +108,7 @@ export default async function ProjectDetailPage({ params }) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema).replace(/</g, '\\u003c') }}
       />
       {/* Top Breadcrumb & Navigation */}
       <div className="page-pad" style={{ marginBottom: '32px' }}>
@@ -297,22 +253,9 @@ export default async function ProjectDetailPage({ params }) {
             <span style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(242,237,232,0.6)', marginBottom: '4px' }}>
               Location
             </span>
-            <Link
-              href={`/neighborhoods/${relation.neighborhoodSlug}`}
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.98rem',
-                color: 'var(--gold)',
-                fontWeight: 400,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <span>{project.location}</span>
-              <ArrowUpRight size={13} />
-            </Link>
+            <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.98rem', color: 'var(--gold)', fontWeight: 400 }}>
+              {project.location}
+            </span>
           </div>
           <div>
             <span style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '0.74rem', fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(242,237,232,0.6)', marginBottom: '4px' }}>
@@ -396,7 +339,7 @@ export default async function ProjectDetailPage({ params }) {
                 letterSpacing: '-0.015em',
               }}
             >
-              "{project.brief}"
+              &ldquo;{project.brief}&rdquo;
             </h2>
           </div>
 
@@ -621,7 +564,7 @@ export default async function ProjectDetailPage({ params }) {
             </Link>
 
             <Link
-              href={`/neighborhoods/${relation.neighborhoodSlug}`}
+              href="/projects"
               style={{
                 display: 'block',
                 padding: '16px',
@@ -631,15 +574,15 @@ export default async function ProjectDetailPage({ params }) {
               }}
             >
               <span style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(242,237,232,0.5)', marginBottom: '4px' }}>
-                Locality Coverage Hub
+                Bhubaneswar Portfolio
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.88rem', color: 'var(--gold)', fontWeight: 500 }}>
-                {relation.neighborhoodName} Hub <ArrowUpRight size={14} />
+                Explore All Completed Works <ArrowUpRight size={14} />
               </span>
             </Link>
 
             <Link
-              href="/services/interior-design-bhubaneswar"
+              href="/services/interior-design-bhubaneswar#packages"
               style={{
                 display: 'block',
                 padding: '16px',
@@ -649,10 +592,10 @@ export default async function ProjectDetailPage({ params }) {
               }}
             >
               <span style={{ display: 'block', fontFamily: 'var(--font-sans)', fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(242,237,232,0.5)', marginBottom: '4px' }}>
-                Turnkey Company Guide
+                2026 Cost Benchmarks
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-sans)', fontSize: '0.88rem', color: 'var(--gold)', fontWeight: 500 }}>
-                2026 Cost & Execution Dossier <ArrowUpRight size={14} />
+                Interior Rates &amp; Packages <ArrowUpRight size={14} />
               </span>
             </Link>
           </div>

@@ -1,88 +1,58 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight, Phone, Mail, MapPin, Sparkles } from 'lucide-react';
 import BrandLogo from '@/components/ui/BrandLogo';
 
-/* ─── Nav items ─────────────────────────────────────── */
-/* ─── Nav items ─────────────────────────────────────── */
 const NAV_ITEMS = [
-  { index: '01', label: 'Home',            href: '/',                                tag: 'Studio Overview' },
-  { index: '02', label: 'Interior Design', href: '/services/interior-design-bhubaneswar', tag: 'Turnkey Luxury Living' },
-  { index: '03', label: 'All Services',    href: '/services',                        tag: 'Architecture & Build' },
-  { index: '04', label: 'Projects',        href: '/projects',                        tag: 'Curated Works' },
-  { index: '05', label: 'Expertise',       href: '/expertise',                       tag: 'Factory Joinery' },
-  { index: '06', label: 'Studio',          href: '/studio',                          tag: 'Philosophy & Heritage' },
-  { index: '07', label: 'Contact',         href: '/contact',                         tag: 'Free Interior Estimate' },
+  { index: '01', label: 'Home',     href: '/',         tag: 'Bhubaneswar Studio' },
+  { index: '02', label: 'Services', href: '/services', tag: 'Interiors, Kitchens & Architecture' },
+  { index: '03', label: 'Projects', href: '/projects', tag: 'Bhubaneswar Portfolio' },
+  { index: '04', label: 'Studio',   href: '/studio',   tag: 'Craft, Process & Story' },
+  { index: '05', label: 'Contact',  href: '/contact',  tag: 'Book Free Consultation' },
 ];
 
-/* ─── Konark Chakra SVG Motif ───────────────────────── */
-function KonarkChakra() {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      style={{ width: '100%', height: '100%' }}
-    >
-      {Array.from({ length: 24 }).map((_, i) => (
-        <line
-          key={i}
-          x1="100"
-          y1="10"
-          x2="100"
-          y2="80"
-          stroke="currentColor"
-          strokeWidth="0.5"
-          transform={`rotate(${i * 15} 100 100)`}
-        />
-      ))}
-      <circle cx="100" cy="100" r="90" stroke="currentColor" strokeWidth="0.5" fill="none" />
-      <circle cx="100" cy="100" r="60" stroke="currentColor" strokeWidth="0.5" fill="none" />
-      <circle cx="100" cy="100" r="20" stroke="currentColor" strokeWidth="0.5" fill="none" />
-      {Array.from({ length: 8 }).map((_, i) => (
-        <circle
-          key={i}
-          cx="100"
-          cy="60"
-          r="6"
-          stroke="currentColor"
-          strokeWidth="0.5"
-          fill="none"
-          transform={`rotate(${i * 45} 100 100)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
-/* ─── Overlay variants ───────────────────────────────── */
 const overlayVariants = {
-  closed: { clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] } },
-  open:   { clipPath: 'inset(0 0 0% 0)',   transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] } },
+  closed: { clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] } },
+  open:   { clipPath: 'inset(0 0 0% 0)',   transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] } },
 };
 
 const navItemVariants = {
-  closed: (i) => ({ y: 30, opacity: 0, transition: { duration: 0.3, delay: i * 0.03 } }),
-  open:   (i) => ({ y: 0,  opacity: 1, transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1], delay: 0.08 + i * 0.05 } }),
+  closed: (i) => ({ y: 24, opacity: 0, transition: { duration: 0.25, delay: i * 0.02 } }),
+  open:   (i) => ({ y: 0,  opacity: 1, transition: { duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.06 + i * 0.04 } }),
 };
 
 export default function NavOverlay({ isOpen, onClose }) {
   const pathname = usePathname();
+  const prevPathRef = useRef(pathname);
 
-  // Close on route change
   useEffect(() => {
-    onClose();
-  }, [pathname]);
+    if (prevPathRef.current !== pathname) {
+      prevPathRef.current = pathname;
+      onClose();
+    }
+  }, [pathname, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          id="site-nav-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation"
           key="nav-overlay"
           variants={overlayVariants}
           initial="closed"
@@ -100,23 +70,7 @@ export default function NavOverlay({ isOpen, onClose }) {
             paddingBottom: 'max(env(safe-area-inset-bottom, 0px), 24px)',
           }}
         >
-          {/* Background Decorative Motif */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              right: '-5%',
-              bottom: '-5%',
-              width: 'min(500px, 45vmin)',
-              height: 'min(500px, 45vmin)',
-              color: 'rgba(184,151,90,0.05)',
-              pointerEvents: 'none',
-            }}
-          >
-            <KonarkChakra />
-          </div>
-
-          {/* Top Header Bar */}
+          {/* Top Bar */}
           <div
             style={{
               display: 'flex',
@@ -155,18 +109,19 @@ export default function NavOverlay({ isOpen, onClose }) {
                     marginTop: '2px',
                   }}
                 >
-                  Interior Design & Turnkey Living
+                  Bhubaneswar Interior Studio
                 </span>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
               data-cursor-expand
-              aria-label="Close menu"
+              aria-label="Close navigation menu"
               style={{
                 background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.12)',
                 borderRadius: '3px',
                 cursor: 'pointer',
                 display: 'flex',
@@ -179,45 +134,42 @@ export default function NavOverlay({ isOpen, onClose }) {
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
                 padding: '8px 14px',
-                minHeight: '40px',
-                transition: 'all 0.3s ease',
+                minHeight: '44px',
+                transition: 'all 0.25s ease',
               }}
             >
               <span>Close</span>
-              <X size={14} />
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
 
-          {/* Main Content: 2-Column Responsive Layout */}
+          {/* Main Content */}
           <div
             style={{
               flex: 1,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: 'clamp(16px, 2.5vh, 40px) clamp(16px, 4.5vw, 72px)',
+              padding: 'clamp(20px, 3vh, 40px) clamp(16px, 4.5vw, 72px)',
             }}
           >
             <div
               style={{
                 width: '100%',
-                maxWidth: '1280px',
+                maxWidth: '1200px',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: 'clamp(24px, 4vw, 80px)',
+                gap: 'clamp(28px, 4vw, 80px)',
                 alignItems: 'center',
               }}
             >
-              {/* Left Column: Perfectly Proportioned Nav Items */}
-              <nav
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 'clamp(2px, 0.8vh, 10px)',
-                }}
-              >
+              <nav aria-label="Menu links" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 {NAV_ITEMS.map((item, i) => {
-                  const isActive = pathname === item.href;
+                  const isActive =
+                    item.href === '/'
+                      ? pathname === '/'
+                      : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
                   return (
                     <motion.div
                       key={item.href}
@@ -230,26 +182,28 @@ export default function NavOverlay({ isOpen, onClose }) {
                       <Link
                         href={item.href}
                         onClick={onClose}
+                        aria-current={isActive ? 'page' : undefined}
                         data-cursor-expand
                         style={{
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           textDecoration: 'none',
-                          padding: 'clamp(8px, 1.3vh, 15px) 0',
-                          borderBottom: '1px solid rgba(242,237,232,0.07)',
-                          transition: 'transform 0.3s ease',
+                          padding: 'clamp(12px, 1.8vh, 18px) 0',
+                          borderBottom: isActive
+                            ? '1px solid var(--gold)'
+                            : '1px solid rgba(242,237,232,0.08)',
                         }}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px, 2vw, 24px)' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 24px)' }}>
                           <span
                             style={{
                               fontFamily: 'var(--font-sans)',
                               fontSize: '0.72rem',
                               letterSpacing: '0.2em',
-                              color: isActive ? 'var(--gold)' : 'rgba(242,237,232,0.65)',
-                              fontWeight: 500,
-                              minWidth: '22px',
+                              color: isActive ? 'var(--gold)' : 'rgba(242,237,232,0.6)',
+                              fontWeight: 600,
+                              minWidth: '24px',
                             }}
                           >
                             {item.index}
@@ -257,22 +211,11 @@ export default function NavOverlay({ isOpen, onClose }) {
                           <span
                             style={{
                               fontFamily: 'var(--font-serif)',
-                              fontSize: 'clamp(1.45rem, 3.2vw, 2.9rem)',
+                              fontSize: 'clamp(1.6rem, 3.4vw, 3rem)',
                               fontWeight: 300,
                               lineHeight: 1.08,
                               letterSpacing: '-0.02em',
-                              color: isActive ? 'var(--off-white)' : 'rgba(242,237,232,0.6)',
-                              transition: 'color 0.3s ease, letter-spacing 0.3s ease',
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.color = 'var(--gold)';
-                              e.currentTarget.style.letterSpacing = '-0.01em';
-                            }}
-                            onMouseLeave={(e) => {
-                              if (!isActive) {
-                                e.currentTarget.style.color = 'rgba(242,237,232,0.6)';
-                                e.currentTarget.style.letterSpacing = '-0.02em';
-                              }
+                              color: isActive ? 'var(--gold)' : 'var(--off-white)',
                             }}
                           >
                             {item.label}
@@ -286,8 +229,7 @@ export default function NavOverlay({ isOpen, onClose }) {
                               fontSize: '0.72rem',
                               letterSpacing: '0.12em',
                               textTransform: 'uppercase',
-                              color: 'rgba(242,237,232,0.6)',
-                              display: 'none',
+                              color: 'rgba(242,237,232,0.58)',
                             }}
                             className="hidden md:inline"
                           >
@@ -296,10 +238,8 @@ export default function NavOverlay({ isOpen, onClose }) {
                           <ArrowUpRight
                             size={16}
                             strokeWidth={1.5}
-                            style={{
-                              color: isActive ? 'var(--gold)' : 'rgba(184,151,90,0.4)',
-                              transition: 'transform 0.3s ease, color 0.3s ease',
-                            }}
+                            aria-hidden="true"
+                            style={{ color: isActive ? 'var(--gold)' : 'rgba(184,151,90,0.45)' }}
                           />
                         </div>
                       </Link>
@@ -308,21 +248,21 @@ export default function NavOverlay({ isOpen, onClose }) {
                 })}
               </nav>
 
-              {/* Right Column: Studio Contact & Quick Info */}
+              {/* Studio Info Card */}
               <motion.div
-                custom={5}
+                custom={4}
                 variants={navItemVariants}
                 initial="closed"
                 animate="open"
                 exit="closed"
                 style={{
                   background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(184,151,90,0.18)',
+                  border: '1px solid rgba(184,151,90,0.2)',
                   borderRadius: '6px',
-                  padding: 'clamp(16px, 2.2vh, 28px)',
+                  padding: 'clamp(20px, 3vh, 32px)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
+                  gap: '18px',
                 }}
               >
                 <div>
@@ -333,76 +273,66 @@ export default function NavOverlay({ isOpen, onClose }) {
                       gap: '6px',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '0.7rem',
-                      fontWeight: 500,
+                      fontWeight: 600,
                       letterSpacing: '0.18em',
                       textTransform: 'uppercase',
                       color: 'var(--gold)',
                       marginBottom: '6px',
                     }}
                   >
-                    <Sparkles size={12} />
-                    <span>Get in Touch</span>
+                    <Sparkles size={12} aria-hidden="true" />
+                    <span>Visit Our Bhubaneswar Studio</span>
                   </div>
                   <h3
                     style={{
                       fontFamily: 'var(--font-serif)',
-                      fontSize: 'clamp(1.2rem, 1.8vw, 1.5rem)',
+                      fontSize: 'clamp(1.3rem, 2vw, 1.65rem)',
                       fontWeight: 300,
                       color: 'var(--off-white)',
                       lineHeight: 1.2,
                     }}
                   >
-                    Let's Build Your Dream House
+                    Plan Your Home Interior in Bhubaneswar
                   </h3>
                 </div>
 
-                {/* Direct Contact Links */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(242,237,232,0.85)' }}>
-                    <MapPin size={15} color="var(--gold)" />
-                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.85rem', fontWeight: 400 }}>
-                      Jharpada, Bhubaneswar, Odisha 751006
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', color: 'rgba(242,237,232,0.85)' }}>
+                    <MapPin size={15} color="var(--gold)" style={{ flexShrink: 0, marginTop: '3px' }} aria-hidden="true" />
+                    <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.86rem', lineHeight: 1.55 }}>
+                      Lane 1, Mahadev Nagar, Jharpada, Bhubaneswar 751006
                     </span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(242,237,232,0.85)' }}>
-                    <Phone size={15} color="var(--gold)" />
+                    <Phone size={15} color="var(--gold)" aria-hidden="true" />
                     <a
                       href="tel:+918867355661"
                       style={{
                         fontFamily: 'var(--font-sans)',
-                        fontSize: '0.85rem',
-                        fontWeight: 400,
+                        fontSize: '0.86rem',
                         color: 'inherit',
                         textDecoration: 'none',
-                        transition: 'color 0.2s ease',
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = 'inherit')}
                     >
                       +91 88673 55661
                     </a>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(242,237,232,0.85)' }}>
-                    <Mail size={15} color="var(--gold)" />
+                    <Mail size={15} color="var(--gold)" aria-hidden="true" />
                     <a
                       href="mailto:hi.clayandbricks@gmail.com"
                       style={{
                         fontFamily: 'var(--font-sans)',
-                        fontSize: '0.85rem',
-                        fontWeight: 400,
+                        fontSize: '0.86rem',
                         color: 'inherit',
                         textDecoration: 'none',
-                        transition: 'color 0.2s ease',
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = 'inherit')}
                     >
                       hi.clayandbricks@gmail.com
                     </a>
                   </div>
                 </div>
 
-                {/* Direct Contact Button */}
                 <Link
                   href="/contact"
                   onClick={onClose}
@@ -414,27 +344,25 @@ export default function NavOverlay({ isOpen, onClose }) {
                     gap: '8px',
                     background: 'var(--gold)',
                     color: 'var(--charcoal)',
-                    padding: '12px 22px',
-                    minHeight: '44px',
+                    padding: '13px 22px',
+                    minHeight: '48px',
                     borderRadius: '3px',
                     textDecoration: 'none',
                     fontFamily: 'var(--font-sans)',
-                    fontSize: '0.74rem',
+                    fontSize: '0.76rem',
                     letterSpacing: '0.14em',
                     textTransform: 'uppercase',
                     fontWeight: 600,
-                    transition: 'opacity 0.2s ease',
-                    marginTop: '2px',
                   }}
                 >
-                  <span>Start Consultation</span>
-                  <ArrowUpRight size={14} />
+                  <span>Book Free Consultation</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </motion.div>
             </div>
           </div>
 
-          {/* Bottom Footer Bar */}
+          {/* Bottom Bar */}
           <div
             style={{
               padding: 'clamp(12px, 2vh, 20px) clamp(16px, 4.5vw, 72px)',
@@ -456,11 +384,11 @@ export default function NavOverlay({ isOpen, onClose }) {
                 textTransform: 'uppercase',
               }}
             >
-              Clay & Bricks · Luxury Architecture & Turnkey Interiors · Odisha
+              Clay &amp; Bricks · Interior Design &amp; Turnkey Living · Bhubaneswar
             </p>
             <div style={{ display: 'flex', gap: '20px' }}>
               {[
-                { name: 'Instagram', href: 'https://www.instagram.com/clayandbricks' },
+                { name: 'Instagram', href: 'https://www.instagram.com/clayandbricks_/' },
                 { name: 'LinkedIn', href: 'https://www.linkedin.com/company/clayandbricks' },
                 { name: 'WhatsApp', href: 'https://wa.me/918867355661' },
               ].map((item) => (
@@ -475,12 +403,9 @@ export default function NavOverlay({ isOpen, onClose }) {
                     fontWeight: 500,
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase',
-                    color: 'rgba(242,237,232,0.65)',
+                    color: 'rgba(242,237,232,0.68)',
                     textDecoration: 'none',
-                    transition: 'color 0.2s',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--gold)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(242,237,232,0.65)')}
                 >
                   {item.name}
                 </a>

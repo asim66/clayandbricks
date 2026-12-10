@@ -10,10 +10,10 @@ export default function ProjectGallery({ images = [], projectTitle = 'Project Ga
   const [activeFilter, setActiveFilter] = useState('All');
   const [columns, setColumns] = useState(2); // 2 or 3 columns
 
-  if (!images || images.length === 0) return null;
+  const safeImages = Array.isArray(images) ? images : [];
 
   // Normalize image objects so both strings and full objects work seamlessly
-  const normalized = images.map((img, idx) => {
+  const normalized = safeImages.map((img, idx) => {
     if (typeof img === 'string') {
       return {
         url: img,
@@ -42,11 +42,13 @@ export default function ProjectGallery({ images = [], projectTitle = 'Project Ga
 
   const handlePrev = useCallback((e) => {
     e?.stopPropagation();
+    if (normalized.length === 0) return;
     setSelectedIdx((prev) => (prev > 0 ? prev - 1 : normalized.length - 1));
   }, [normalized.length]);
 
   const handleNext = useCallback((e) => {
     e?.stopPropagation();
+    if (normalized.length === 0) return;
     setSelectedIdx((prev) => (prev < normalized.length - 1 ? prev + 1 : 0));
   }, [normalized.length]);
 
@@ -61,6 +63,8 @@ export default function ProjectGallery({ images = [], projectTitle = 'Project Ga
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIdx, handleNext, handlePrev]);
+
+  if (normalized.length === 0) return null;
 
   return (
     <section style={{ marginTop: 'clamp(64px, 10vh, 120px)', position: 'relative' }}>

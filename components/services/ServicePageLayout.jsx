@@ -2,12 +2,11 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CheckCircle, Phone, Mail, Sparkles } from 'lucide-react';
-import ConsultationCTA from '@/components/home/ConsultationCTA';
+import { ArrowRight, CheckCircle, Phone, ChevronDown } from 'lucide-react';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 };
 
 export default function ServicePageLayout({
@@ -19,143 +18,145 @@ export default function ServicePageLayout({
   benefits,
   process,
   faqs,
-  relatedProjects,
   schemaData,
 }) {
   return (
     <>
-      {/* JSON-LD Service Schema */}
       {schemaData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, '\\u003c') }}
         />
       )}
 
-      {/* ── HERO ── */}
+      {/* Hero */}
       <section
         style={{
           background: 'var(--charcoal)',
-          paddingTop: 'clamp(120px, 18vh, 200px)',
-          paddingBottom: 'clamp(60px, 10vh, 120px)',
-          paddingLeft: 'clamp(16px, 4.5vw, 96px)',
-          paddingRight: 'clamp(16px, 4.5vw, 96px)',
+          paddingTop: 'clamp(120px, 16vh, 180px)',
+          paddingBottom: 'clamp(56px, 8vh, 96px)',
+          paddingLeft: 'clamp(16px, 4.5vw, 72px)',
+          paddingRight: 'clamp(16px, 4.5vw, 72px)',
           borderBottom: '1px solid rgba(242,237,232,0.08)',
         }}
       >
-        <motion.div
-          variants={fadeUp}
-          initial={false}
-          animate="visible"
-          style={{ maxWidth: '900px' }}
-        >
-          <p
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: 'clamp(0.75rem, 1vw, 0.85rem)',
-              fontWeight: 600,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--gold)',
-              marginBottom: '20px',
-            }}
-          >
-            {heroTagline || 'Clay & Bricks Studio — Bhubaneswar'}
-          </p>
-          <h1
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(2.6rem, 6vw, 5rem)',
-              fontWeight: 300,
-              color: 'var(--off-white)',
-              lineHeight: 1.08,
-              letterSpacing: '-0.025em',
-              marginBottom: '28px',
-            }}
-          >
-            {title}
-          </h1>
-          {subtitle && (
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <motion.div variants={fadeUp} initial={false} animate="visible" style={{ maxWidth: '880px' }}>
             <p
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(1.05rem, 1.5vw, 1.25rem)',
-                fontWeight: 400,
-                color: 'rgba(242,237,232,0.7)',
-                lineHeight: 1.65,
-                maxWidth: '700px',
-              }}
-            >
-              {subtitle}
-            </p>
-          )}
-          <div style={{ display: 'flex', gap: '16px', marginTop: '36px', flexWrap: 'wrap' }}>
-            <Link
-              href="/contact"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                background: 'var(--gold)',
-                color: 'var(--charcoal)',
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.9rem',
+                fontSize: 'clamp(0.72rem, 1vw, 0.82rem)',
                 fontWeight: 600,
-                letterSpacing: '0.06em',
-                padding: '14px 28px',
-                textDecoration: 'none',
-                transition: 'opacity 0.2s',
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: 'var(--gold)',
+                marginBottom: '18px',
               }}
             >
-              Book Free Consultation <ArrowRight size={16} />
-            </Link>
-            <a
-              href="tel:+918867355661"
+              {heroTagline || 'Clay & Bricks — Bhubaneswar'}
+            </p>
+            <h1
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                border: '1px solid rgba(242,237,232,0.3)',
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(2.4rem, 5.5vw, 4.8rem)',
+                fontWeight: 300,
                 color: 'var(--off-white)',
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.9rem',
-                fontWeight: 500,
-                padding: '14px 28px',
-                textDecoration: 'none',
+                lineHeight: 1.06,
+                letterSpacing: '-0.025em',
+                marginBottom: '24px',
               }}
             >
-              <Phone size={15} /> +91 88673 55661
-            </a>
-          </div>
-        </motion.div>
+              {title}
+            </h1>
+            {subtitle && (
+              <p
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'clamp(1rem, 1.35vw, 1.18rem)',
+                  fontWeight: 400,
+                  color: 'rgba(242,237,232,0.76)',
+                  lineHeight: 1.68,
+                  maxWidth: '720px',
+                }}
+              >
+                {subtitle}
+              </p>
+            )}
+            <div style={{ display: 'flex', gap: '14px', marginTop: '32px', flexWrap: 'wrap' }}>
+              <Link
+                href="/contact"
+                data-cursor-expand
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  background: 'var(--gold)',
+                  color: 'var(--charcoal)',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  padding: '14px 26px',
+                  minHeight: '48px',
+                  textDecoration: 'none',
+                  borderRadius: '2px',
+                }}
+              >
+                <span>Book Free Consultation</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <a
+                href="tel:+918867355661"
+                data-cursor-expand
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  border: '1px solid rgba(242,237,232,0.28)',
+                  color: 'var(--off-white)',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '0.88rem',
+                  fontWeight: 500,
+                  padding: '14px 24px',
+                  minHeight: '48px',
+                  textDecoration: 'none',
+                  borderRadius: '2px',
+                }}
+              >
+                <Phone size={15} color="var(--gold)" aria-hidden="true" />
+                <span>+91 88673 55661</span>
+              </a>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* ── LONG DESCRIPTION + BENEFITS ── */}
+      {/* Overview & Benefits */}
       <section
         style={{
           background: 'var(--charcoal)',
-          padding: 'clamp(60px, 10vh, 120px) clamp(16px, 4.5vw, 96px)',
+          padding: 'clamp(56px, 8vh, 96px) clamp(16px, 4.5vw, 72px)',
         }}
       >
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           <div
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-              gap: 'clamp(40px, 6vw, 80px)',
+              gap: 'clamp(36px, 5vw, 72px)',
               alignItems: 'start',
             }}
           >
-            {/* Left: Long description */}
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
               <h2
                 style={{
                   fontFamily: 'var(--font-serif)',
-                  fontSize: 'clamp(1.8rem, 3vw, 2.6rem)',
+                  fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
                   fontWeight: 300,
                   color: 'var(--off-white)',
-                  lineHeight: 1.2,
-                  marginBottom: '24px',
+                  lineHeight: 1.18,
+                  marginBottom: '22px',
                 }}
               >
                 {description}
@@ -163,16 +164,15 @@ export default function ServicePageLayout({
               <div
                 style={{
                   fontFamily: 'var(--font-sans)',
-                  fontSize: 'clamp(0.95rem, 1.2vw, 1.05rem)',
+                  fontSize: 'clamp(0.95rem, 1.15vw, 1.04rem)',
                   fontWeight: 400,
-                  color: 'rgba(242,237,232,0.72)',
+                  color: 'rgba(242,237,232,0.78)',
                   lineHeight: 1.75,
                 }}
                 dangerouslySetInnerHTML={{ __html: longDescription }}
               />
             </motion.div>
 
-            {/* Right: Benefits checklist */}
             {benefits?.length > 0 && (
               <motion.div
                 variants={fadeUp}
@@ -180,33 +180,34 @@ export default function ServicePageLayout({
                 whileInView="visible"
                 viewport={{ once: true }}
                 style={{
-                  background: 'rgba(242,237,232,0.04)',
-                  border: '1px solid rgba(242,237,232,0.1)',
-                  padding: 'clamp(28px, 4vh, 44px)',
+                  background: '#1c1b18',
+                  border: '1px solid rgba(184,151,90,0.2)',
+                  borderRadius: '4px',
+                  padding: 'clamp(24px, 3.5vw, 38px)',
                 }}
               >
                 <p
                   style={{
                     fontFamily: 'var(--font-sans)',
-                    fontSize: '0.75rem',
+                    fontSize: '0.74rem',
                     fontWeight: 600,
                     letterSpacing: '0.18em',
                     textTransform: 'uppercase',
                     color: 'var(--gold)',
-                    marginBottom: '24px',
+                    marginBottom: '20px',
                   }}
                 >
-                  Why Clay & Bricks
+                  Included Standards
                 </p>
-                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   {benefits.map((b, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                      <CheckCircle size={17} color="var(--gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <CheckCircle size={16} color="var(--gold)" style={{ flexShrink: 0, marginTop: '3px' }} aria-hidden="true" />
                       <span
                         style={{
                           fontFamily: 'var(--font-sans)',
-                          fontSize: 'clamp(0.9rem, 1.1vw, 1rem)',
-                          color: 'rgba(242,237,232,0.82)',
+                          fontSize: '0.92rem',
+                          color: 'rgba(242,237,232,0.84)',
                           lineHeight: 1.55,
                         }}
                       >
@@ -221,69 +222,66 @@ export default function ServicePageLayout({
         </div>
       </section>
 
-      {/* ── PROCESS ── */}
+      {/* Process */}
       {process?.length > 0 && (
         <section
           style={{
-            background: '#1a1917',
-            padding: 'clamp(60px, 10vh, 120px) clamp(16px, 4.5vw, 96px)',
+            background: '#161513',
+            padding: 'clamp(56px, 8vh, 96px) clamp(16px, 4.5vw, 72px)',
             borderTop: '1px solid rgba(242,237,232,0.06)',
           }}
         >
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
             <p
               style={{
                 fontFamily: 'var(--font-sans)',
-                fontSize: '0.75rem',
+                fontSize: '0.74rem',
                 fontWeight: 600,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 color: 'var(--gold)',
-                marginBottom: '16px',
+                marginBottom: '12px',
               }}
             >
-              Our Process
+              Delivery Workflow
             </p>
             <h2
               style={{
                 fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 3rem)',
+                fontSize: 'clamp(1.8rem, 3.4vw, 2.8rem)',
                 fontWeight: 300,
                 color: 'var(--off-white)',
-                marginBottom: 'clamp(40px, 6vh, 72px)',
+                marginBottom: 'clamp(28px, 4vh, 44px)',
                 lineHeight: 1.15,
               }}
             >
-              How We Deliver Excellence
+              How We Execute in Bhubaneswar
             </h2>
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '2px',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                gap: '16px',
               }}
             >
               {process.map((step, i) => (
-                <motion.div
+                <div
                   key={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
                   style={{
-                    background: 'rgba(242,237,232,0.03)',
-                    border: '1px solid rgba(242,237,232,0.07)',
-                    padding: 'clamp(24px, 3vh, 36px)',
+                    background: '#1c1b18',
+                    border: '1px solid rgba(242,237,232,0.08)',
+                    borderRadius: '4px',
+                    padding: 'clamp(20px, 3vw, 28px)',
                   }}
                 >
                   <p
                     style={{
                       fontFamily: 'var(--font-serif)',
-                      fontSize: '2.8rem',
+                      fontSize: '2.2rem',
                       fontWeight: 300,
-                      color: 'rgba(184,151,90,0.25)',
+                      color: 'rgba(184,151,90,0.45)',
                       lineHeight: 1,
-                      marginBottom: '16px',
+                      marginBottom: '14px',
                     }}
                   >
                     {String(i + 1).padStart(2, '0')}
@@ -291,10 +289,10 @@ export default function ServicePageLayout({
                   <h3
                     style={{
                       fontFamily: 'var(--font-sans)',
-                      fontSize: 'clamp(0.95rem, 1.2vw, 1.05rem)',
+                      fontSize: '1rem',
                       fontWeight: 600,
                       color: 'var(--off-white)',
-                      marginBottom: '10px',
+                      marginBottom: '8px',
                     }}
                   >
                     {step.title}
@@ -302,115 +300,22 @@ export default function ServicePageLayout({
                   <p
                     style={{
                       fontFamily: 'var(--font-sans)',
-                      fontSize: 'clamp(0.85rem, 1vw, 0.95rem)',
-                      color: 'rgba(242,237,232,0.6)',
-                      lineHeight: 1.65,
+                      fontSize: '0.88rem',
+                      color: 'rgba(242,237,232,0.68)',
+                      lineHeight: 1.62,
                     }}
                   >
                     {step.desc}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* ── Turnkey Interior Design Flagship Cross-Link Banner ── */}
-      <section
-        style={{
-          background: 'rgba(184,151,90,0.06)',
-          borderTop: '1px solid rgba(184,151,90,0.22)',
-          borderBottom: '1px solid rgba(184,151,90,0.22)',
-          padding: 'clamp(36px, 5vh, 60px) clamp(16px, 4.5vw, 96px)',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1100px',
-            margin: '0 auto',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '24px',
-          }}
-        >
-          <div>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                marginBottom: '8px',
-              }}
-            >
-              <Sparkles size={13} color="var(--gold)" />
-              <span
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'var(--gold)',
-                }}
-              >
-                Turnkey Living in Bhubaneswar
-              </span>
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 'clamp(1.4rem, 2.2vw, 2rem)',
-                fontWeight: 300,
-                color: 'var(--off-white)',
-                marginBottom: '8px',
-              }}
-            >
-              Looking for Bhubaneswar’s Best Interior Designing Company?
-            </h3>
-            <p
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: 'clamp(0.88rem, 1.1vw, 0.96rem)',
-                color: 'rgba(242,237,232,0.7)',
-                maxWidth: '660px',
-                lineHeight: 1.6,
-              }}
-            >
-              Explore our flagship interior design showcase with 2026 per-sq-ft cost estimators, German CNC factory millwork, and 100+ delivered luxury residences across Bhubaneswar.
-            </p>
-          </div>
-          <Link
-            href="/services/interior-design-bhubaneswar"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'var(--gold)',
-              color: 'var(--charcoal)',
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.88rem',
-              fontWeight: 600,
-              padding: '14px 26px',
-              textDecoration: 'none',
-              borderRadius: '2px',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Best Interior Designing Rates & Packages <ArrowUpRight size={15} />
-          </Link>
-        </div>
-      </section>
-
-      {/* ── FAQ ── */}
-      {faqs?.length > 0 && (
-        <ServiceFAQ faqs={faqs} />
-      )}
-
-      {/* ── CTA ── */}
-      <ConsultationCTA />
+      {/* FAQ */}
+      {faqs?.length > 0 && <ServiceFAQ faqs={faqs} />}
     </>
   );
 }
@@ -428,98 +333,67 @@ function ServiceFAQ({ faqs }) {
 
   return (
     <section
+      aria-labelledby="service-faq-heading"
       style={{
         background: 'var(--charcoal)',
-        padding: 'clamp(60px, 10vh, 120px) clamp(16px, 4.5vw, 96px)',
+        padding: 'clamp(56px, 8vh, 96px) clamp(16px, 4.5vw, 72px)',
         borderTop: '1px solid rgba(242,237,232,0.06)',
       }}
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
       />
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+      <div style={{ maxWidth: '900px', margin: '0 auto' }}>
         <p
           style={{
             fontFamily: 'var(--font-sans)',
-            fontSize: '0.75rem',
+            fontSize: '0.74rem',
             fontWeight: 600,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
             color: 'var(--gold)',
-            marginBottom: '16px',
+            marginBottom: '12px',
           }}
         >
           Common Questions
         </p>
         <h2
+          id="service-faq-heading"
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: 'clamp(1.8rem, 3.5vw, 3rem)',
+            fontSize: 'clamp(1.8rem, 3.4vw, 2.8rem)',
             fontWeight: 300,
             color: 'var(--off-white)',
-            marginBottom: 'clamp(36px, 5vh, 56px)',
+            marginBottom: 'clamp(28px, 4vh, 42px)',
             lineHeight: 1.15,
           }}
         >
           Frequently Asked Questions
         </h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+        <div className="faq-accordion">
           {faqs.map((faq, i) => (
-            <details
-              key={i}
-              style={{
-                borderTop: '1px solid rgba(242,237,232,0.1)',
-                padding: 'clamp(18px, 2.5vh, 28px) 0',
-              }}
-            >
-              <summary
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: 'clamp(0.95rem, 1.2vw, 1.05rem)',
-                  fontWeight: 500,
-                  color: 'var(--off-white)',
-                  cursor: 'pointer',
-                  listStyle: 'none',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '16px',
-                  lineHeight: 1.4,
-                }}
-              >
-                {faq.q}
-                <span
-                  style={{
-                    flexShrink: 0,
-                    width: '20px',
-                    height: '20px',
-                    border: '1px solid rgba(184,151,90,0.5)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: 'var(--gold)',
-                    fontSize: '14px',
-                  }}
-                >
-                  +
+            <details key={i} open={i === 0}>
+              <summary>
+                <span>{faq.q}</span>
+                <span className="faq-chevron" aria-hidden="true">
+                  <ChevronDown size={15} />
                 </span>
               </summary>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: 'clamp(0.88rem, 1.05vw, 0.98rem)',
-                  color: 'rgba(242,237,232,0.68)',
-                  lineHeight: 1.75,
-                  marginTop: '16px',
-                  paddingRight: '36px',
-                }}
-              >
-                {faq.a}
-              </p>
+              <div style={{ paddingBottom: '20px', paddingRight: '32px' }}>
+                <p
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '0.94rem',
+                    color: 'rgba(242,237,232,0.78)',
+                    lineHeight: 1.72,
+                  }}
+                >
+                  {faq.a}
+                </p>
+              </div>
             </details>
           ))}
-          <div style={{ borderTop: '1px solid rgba(242,237,232,0.1)' }} />
         </div>
       </div>
     </section>
